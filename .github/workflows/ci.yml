@@ -1,0 +1,69 @@
+# Intégration continue : la même campagne de tests sur 3 systèmes et 3 versions de Python.
+name: CI qualité
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  analyse-statique:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Ruff (style, complexité, règles de sécurité)
+        run: ruff check app scripts
+      - name: Bandit (SAST) - échec si alerte Medium ou High
+        run: bandit -r app -ll
+      - name: pip-audit (SCA) - échec si CVE connue
+        run: pip-audit -r requirements.txt
+
+  tests:
+    needs: analyse-statique
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Tests unitaires, intégration, sécurité, fiabilité + couverture
+        run: python -m pytest tests --ignore=tests/e2e --cov=app --cov-fail-under=85 --junitxml=resultats.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultats-${{ matrix.os }}-py${{ matrix.python }}
+          path: resultats.xml
+
+  e2e:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python -m pytest tests/e2e -v
+
+  conteneur:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.exemple .env
+      - run: docker compose up --build -d --wait
+      - run: curl --fail http://127.0.0.1:8000/sante
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Vérifications DAST sur le conteneur
+        run: python -m scripts.verifications_dast --url http://127.0.0.1:8000
+      - if: always()
+        run: docker compose logs app && docker compose down -v
