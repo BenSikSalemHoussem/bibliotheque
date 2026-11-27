@@ -1,6 +1,6 @@
 # 4. Plan de test (stratégie multi-couches)
 
-Le vocabulaire suit l'ISTQB, comme dans les cours du module.
+Le vocabulaire suit le glossaire ISTQB.
 
 ## 4.1 Objectifs
 

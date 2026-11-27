@@ -1,6 +1,6 @@
 # 3. Catalogue des failles et défauts volontaires
 
-> **Attention.** La version vulnérable (v1.0) contient des failles **introduites volontairement**, comme les mini-boutiques des TP 3 et 4. Elle ne doit jamais être exposée sur un réseau. Elle ne s'exécute que sur `127.0.0.1` (règle d'or du TP 3 : on n'attaque que sa propre application).
+> **Attention.** La version vulnérable (v1.0) contient des failles **introduites volontairement** pour appliquer et évaluer les tests de sécurité. Elle ne doit jamais être exposée sur un réseau. Elle ne s'exécute que sur `127.0.0.1` (règle d'or des tests de sécurité : on n'attaque que sa propre application).
 
 Dans le code de la version sécurisée, chaque correction est repérée par un commentaire `[Vxx corrigé]` (par exemple `git grep -n "V01 corrigé" app`).
 

@@ -20,7 +20,7 @@ BiblioTech gère le catalogue d'une médiathèque (livres, auteurs, catégories,
 
 | Couche | Choix | Justification |
 |---|---|---|
-| Backend | **Python 3.13, FastAPI** | Langage des TP du module (pytest, Bandit, pip-audit). Validation automatique des entrées avec Pydantic. Documentation OpenAPI générée (`/docs`), utile pour les tests API |
+| Backend | **Python 3.13, FastAPI** | Écosystème de test et d'analyse mature (pytest, Bandit, pip-audit). Validation automatique des entrées avec Pydantic. Documentation OpenAPI générée (`/docs`), utile pour les tests API |
 | Frontend | **Rendu serveur Jinja2** + CSS | Pas de build JavaScript. Pages accessibles sans script. La politique CSP peut rester stricte (`script-src 'self'`) |
 | Base de données | **SQLite** (développement, tests) / **PostgreSQL 17** (conteneur) | La même couche ORM (SQLAlchemy 2) tourne sur deux moteurs, ce qui sert de preuve de portabilité |
 | Authentification | JWT HS256 (API) + cookie HttpOnly (web), PBKDF2-SHA256 | Bibliothèque standard (`hashlib`) pour le hachage, PyJWT pour les jetons |
@@ -200,7 +200,7 @@ Toute autre transition est refusée (règle RM8, code HTTP 409). Les 5 transitio
 
 ## 1.8 Démarche « avant / après »
 
-Le cahier des charges impose de prouver la qualité par des tests réels. Nous avons appliqué la démarche des TP 3 et 4 à l'ensemble du projet :
+Le cahier des charges impose de prouver la qualité par des tests réels. Nous avons appliqué une démarche « mesurer, corriger, mesurer à nouveau » à l'ensemble du projet :
 
 1. **Version vulnérable (v1.0)** : application fonctionnelle, avec **16 failles de sécurité (V01-V16)** et **3 défauts de qualité (Q01-Q03)** introduits volontairement et documentés (document 03).
 2. **Campagne « avant »** : toutes les couches de test sont exécutées et les rapports sont rangés dans `reports/avant/`.
