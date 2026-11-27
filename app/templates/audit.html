@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Journal d'audit{% endblock %}
+{% block contenu %}
+<h1>Journal d'audit</h1>
+<form method="get" action="/admin/audit" class="recherche">
+  <label for="action">Action</label>
+  <select id="action" name="action"><option value="">Toutes</option>
+    {% for a in actions %}<option value="{{ a }}" {% if a == action %}selected{% endif %}>{{ a }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filtrer</button>
+</form>
+<table id="table-audit">
+  <thead><tr><th scope="col">Date</th><th scope="col">Utilisateur</th><th scope="col">Action</th><th scope="col">Cible</th><th scope="col">Détails</th><th scope="col">IP</th></tr></thead>
+  <tbody>{% for e in entrees %}
+    <tr><td>{{ e.horodatage.strftime("%Y-%m-%d %H:%M:%S") }}</td><td>{{ e.utilisateur_id or "—" }}</td><td>{{ e.action }}</td><td>{{ e.cible or "" }}</td><td>{{ e.details or "" }}</td><td>{{ e.ip or "" }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

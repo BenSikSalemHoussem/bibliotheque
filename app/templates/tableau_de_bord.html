@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<h1>Tableau de bord</h1>
+<form method="get" action="/tableau-de-bord" class="recherche">
+  <label for="debut">Du</label><input id="debut" name="debut" type="date" value="{{ debut or '' }}">
+  <label for="fin">Au</label><input id="fin" name="fin" type="date" value="{{ fin or '' }}">
+  <label for="categorie_id">Catégorie</label>
+  <select id="categorie_id" name="categorie_id"><option value="">Toutes</option>
+    {% for c in categories %}<option value="{{ c.id }}" {% if c.id == categorie_id %}selected{% endif %}>{{ c.nom }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filtrer</button>
+</form>
+<section class="indicateurs" aria-label="Indicateurs clés">
+  <div class="carte"><span class="valeur" id="ind-prets">{{ ind.prets_total }}</span><span>prêts</span></div>
+  <div class="carte"><span class="valeur" id="ind-retards">{{ ind.prets_en_retard }}</span><span>en retard</span></div>
+  <div class="carte"><span class="valeur">{{ ind.taux_occupation }} %</span><span>taux d'occupation</span></div>
+  <div class="carte"><span class="valeur">{{ "%.3f"|format(ind.penalites_impayees) }} DT</span><span>pénalités impayées</span></div>
+  <div class="carte"><span class="valeur">{{ ind.reservations_actives }}</span><span>réservations actives</span></div>
+  <div class="carte"><span class="valeur">{{ ind.adherents_actifs }}</span><span>adhérents actifs</span></div>
+</section>
+<h2>Prêts par statut</h2>
+<table><thead><tr><th scope="col">Statut</th><th scope="col">Nombre</th></tr></thead>
+<tbody>{% for s, n in ind.prets_par_statut.items() %}<tr><td>{{ s }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table>
+<h2>Livres les plus empruntés</h2>
+<ol>{% for t in ind.top_livres %}<li>{{ t.titre }} ({{ t.nb_prets }})</li>{% else %}<li>Aucun prêt sur la période.</li>{% endfor %}</ol>
+{% endblock %}

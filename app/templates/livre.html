@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}{{ livre.titre }}{% endblock %}
+{% block contenu %}
+<h1>{{ livre.titre }}</h1>
+<dl class="fiche">
+  <dt>Auteur(s)</dt><dd>{{ livre.auteurs | map(attribute="nom") | join(", ") }}</dd>
+  <dt>Catégorie</dt><dd>{{ livre.categorie.nom if livre.categorie else "—" }}</dd>
+  <dt>ISBN</dt><dd>{{ livre.isbn }}</dd>
+  <dt>Année</dt><dd>{{ livre.annee or "—" }}</dd>
+  <dt>Exemplaires disponibles</dt><dd id="nb-disponibles">{{ infos.nb_disponibles }} / {{ infos.nb_exemplaires }}</dd>
+</dl>
+{% if livre.resume %}<p>{{ livre.resume }}</p>{% endif %}
+{% if utilisateur and utilisateur.role.value == "ADHERENT" %}
+  {% if infos.nb_disponibles > 0 %}
+    <form method="post" action="/livres/{{ livre.id }}/emprunter"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Demander un prêt</button></form>
+  {% else %}
+    <form method="post" action="/livres/{{ livre.id }}/reserver"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Réserver</button></form>
+  {% endif %}
+{% elif not utilisateur %}
+  <p><a href="/connexion">Connectez-vous</a> pour emprunter ce livre.</p>
+{% endif %}
+<h2>Exemplaires</h2>
+<table>
+  <thead><tr><th scope="col">Code-barres</th><th scope="col">Statut</th></tr></thead>
+  <tbody>{% for e in livre.exemplaires %}<tr><td>{{ e.code_barre }}</td><td>{{ e.statut.value }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

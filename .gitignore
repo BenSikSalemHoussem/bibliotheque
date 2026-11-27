@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+reports/derniers/
+.DS_Store
+node_modules/
+.env

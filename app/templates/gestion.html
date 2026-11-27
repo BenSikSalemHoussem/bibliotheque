@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Gestion des prêts{% endblock %}
+{% block contenu %}
+<h1>Gestion des prêts</h1>
+<form method="post" action="/gestion/retards"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secondaire">Mettre à jour les retards</button></form>
+{% macro tableau(titre, ident, liste, action, libelle) %}
+<h2>{{ titre }} ({{ liste | length }})</h2>
+<table id="{{ ident }}">
+  <thead><tr><th scope="col">N°</th><th scope="col">Adhérent</th><th scope="col">Livre</th><th scope="col">Échéance</th><th scope="col">Action</th></tr></thead>
+  <tbody>
+  {% for p in liste %}
+    <tr>
+      <td>{{ p.id }}</td><td>{{ p.adherent.nom }}</td><td>{{ p.exemplaire.livre.titre }}</td><td>{{ p.date_echeance or "—" }}</td>
+      <td><form method="post" action="/gestion/prets/{{ p.id }}/{{ action }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">{{ libelle }}</button></form></td>
+    </tr>
+  {% else %}<tr><td colspan="5">Aucun.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+{{ tableau("Demandes à valider", "table-demandes", demandes, "valider", "Valider") }}
+{{ tableau("Prêts en cours", "table-en-cours", en_cours, "retour", "Enregistrer le retour") }}
+{{ tableau("Prêts en retard", "table-retards", en_retard, "retour", "Enregistrer le retour") }}
+<h2>Pénalités impayées</h2>
+<ul>{% for p in penalites %}<li>Prêt n°{{ p.pret_id }} : {{ "%.3f"|format(p.montant) }} DT
+  <form class="en-ligne" method="post" action="/gestion/penalites/{{ p.id }}/payer"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Encaisser</button></form></li>
+{% else %}<li>Aucune.</li>{% endfor %}</ul>
+{% endblock %}

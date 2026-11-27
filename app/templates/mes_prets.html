@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}Mes prêts{% endblock %}
+{% block contenu %}
+<h1>Mes prêts</h1>
+<table id="table-prets">
+  <thead><tr><th scope="col">N°</th><th scope="col">Livre</th><th scope="col">Statut</th><th scope="col">Échéance</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+  {% for p in prets %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.exemplaire.livre.titre }}</td>
+      <td><span class="statut statut-{{ p.statut.value | lower }}">{{ p.statut.value }}</span></td>
+      <td>{{ p.date_echeance or "—" }}</td>
+      <td>
+        {% if p.statut.value == "EN_COURS" %}
+          <form method="post" action="/prets/{{ p.id }}/prolonger"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Prolonger</button></form>
+        {% elif p.statut.value == "DEMANDE" %}
+          <form method="post" action="/prets/{{ p.id }}/annuler"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="secondaire">Annuler</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">Aucun prêt.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Mes réservations</h2>
+<ul>{% for r in reservations %}<li>{{ r.livre.titre }} : {{ r.statut.value }}</li>{% else %}<li>Aucune réservation.</li>{% endfor %}</ul>
+<h2>Mes pénalités</h2>
+<ul>{% for p in penalites %}<li>Prêt n°{{ p.pret_id }} : {{ "%.3f"|format(p.montant) }} DT {{ "(payée)" if p.payee else "(à payer)" }}</li>{% else %}<li>Aucune pénalité.</li>{% endfor %}</ul>
+{% endblock %}

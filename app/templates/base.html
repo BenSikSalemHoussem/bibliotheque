@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}BiblioTech{% endblock %} · BiblioTech</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="logo" href="/catalogue">BiblioTech</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/catalogue">Catalogue</a></li>
+        {% if utilisateur %}
+          {% if utilisateur.role.value == "ADHERENT" %}<li><a href="/mes-prets">Mes prêts</a></li>{% endif %}
+          {% if utilisateur.role.value in ("ADMIN", "BIBLIOTHECAIRE") %}
+            <li><a href="/gestion">Gestion des prêts</a></li>
+            <li><a href="/tableau-de-bord">Tableau de bord</a></li>
+          {% endif %}
+          {% if utilisateur.role.value == "ADMIN" %}<li><a href="/admin/audit">Journal d'audit</a></li>{% endif %}
+          <li><a href="/docs">API</a></li>
+          <li class="compte"><span>{{ utilisateur.nom }} ({{ utilisateur.role.value | lower }})</span>
+              <a href="/deconnexion">Déconnexion</a></li>
+        {% else %}
+          <li><a href="/connexion">Connexion</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main id="contenu">
+    {% if msg %}<p class="alerte succes" role="status">{{ msg }}</p>{% endif %}
+    {% if err %}<p class="alerte erreur" role="alert">{{ err }}</p>{% endif %}
+    {% block contenu %}{% endblock %}
+  </main>
+  <footer class="pied">Projet Qualité logicielle et automatisation des tests · ISO/IEC 25010</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titre %}Catalogue{% endblock %}
+{% block contenu %}
+<h1>Catalogue</h1>
+<form method="get" action="/catalogue" class="recherche" role="search">
+  <label for="q">Titre ou ISBN</label>
+  <input id="q" name="q" type="search" value="{{ q }}" maxlength="100">
+  <label for="categorie_id">Catégorie</label>
+  <select id="categorie_id" name="categorie_id">
+    <option value="">Toutes</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {% if c.id == categorie_id %}selected{% endif %}>{{ c.nom }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Rechercher</button>
+</form>
+{% if q %}
+  {# [V02 corrigé] échappement automatique de Jinja2 : le texte est affiché, jamais exécuté. #}
+  <p id="resume-recherche">Résultats pour : {{ q }}</p>
+{% endif %}
+<p><strong id="nb-resultats">{{ total }}</strong> livre(s) trouvé(s).</p>
+<table>
+  <caption class="visuellement-cache">Résultats de la recherche</caption>
+  <thead><tr><th scope="col">Titre</th><th scope="col">Auteur(s)</th><th scope="col">Catégorie</th><th scope="col">ISBN</th><th scope="col">Disponibles</th></tr></thead>
+  <tbody>
+  {% for l in livres %}
+    <tr>
+      <td><a href="/livres/{{ l.id }}">{{ l.titre }}</a></td>
+      <td>{{ l.auteurs | map(attribute="nom") | join(", ") }}</td>
+      <td>{{ l.categorie.nom if l.categorie else "" }}</td>
+      <td>{{ l.isbn }}</td>
+      <td>{{ l.nb_disponibles }} / {{ l.nb_exemplaires }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav aria-label="Pagination" class="pagination">
+  {% if page > 1 %}<a href="/catalogue?q={{ q | urlencode }}&categorie_id={{ categorie_id or '' }}&page={{ page - 1 }}">Page précédente</a>{% endif %}
+  <span>Page {{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a href="/catalogue?q={{ q | urlencode }}&categorie_id={{ categorie_id or '' }}&page={{ page + 1 }}">Page suivante</a>{% endif %}
+</nav>
+{% endblock %}

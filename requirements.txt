@@ -1,0 +1,14 @@
+# Dépendances d'exécution de l'application (versions figées).
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.9
+pydantic==2.14.4
+email-validator==2.4.0
+python-multipart==0.0.34
+psycopg[binary]==3.3.2
+requests==2.34.2
+# [V12 corrigé] Composants mis à jour (plus de vulnérabilité connue) :
+Jinja2==3.1.6
+PyJWT==2.15.1
+urllib3==2.8.0
