@@ -1,0 +1,791 @@
+[
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 25,
+      "row": 9
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/config.py",
+    "fix": null,
+    "location": {
+      "column": 14,
+      "row": 9
+    },
+    "message": "Possible hardcoded password assigned to: \"SECRET_KEY\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 36,
+      "row": 10
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/config.py",
+    "fix": null,
+    "location": {
+      "column": 26,
+      "row": 10
+    },
+    "message": "Possible hardcoded password assigned to: \"ADMIN_DEFAULT_PASSWORD\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 10,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S113",
+    "end_location": {
+      "column": 31,
+      "row": 12
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/integrations/openlibrary.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 12
+    },
+    "message": "Probable use of `requests` call without timeout",
+    "name": "request-without-timeout",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/request-without-timeout"
+  },
+  {
+    "cell": null,
+    "code": "S501",
+    "end_location": {
+      "column": 90,
+      "row": 12
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/integrations/openlibrary.py",
+    "fix": null,
+    "location": {
+      "column": 78,
+      "row": 12
+    },
+    "message": "Probable use of `requests` call with `verify=False` disabling SSL certificate checks",
+    "name": "request-with-no-cert-validation",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/request-with-no-cert-validation"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 13,
+      "row": 25
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/integrations/openlibrary.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 23
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 23,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 11,
+      "row": 28
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import enum",
+          "end_location": {
+            "column": 12,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "(enum.StrEnum)",
+          "end_location": {
+            "column": 27,
+            "row": 28
+          },
+          "location": {
+            "column": 11,
+            "row": 28
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 28
+    },
+    "message": "Class Role inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 28,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 23,
+      "row": 34
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import enum",
+          "end_location": {
+            "column": 12,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "(enum.StrEnum)",
+          "end_location": {
+            "column": 39,
+            "row": 34
+          },
+          "location": {
+            "column": 23,
+            "row": 34
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 34
+    },
+    "message": "Class StatutExemplaire inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 17,
+      "row": 40
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import enum",
+          "end_location": {
+            "column": 12,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "(enum.StrEnum)",
+          "end_location": {
+            "column": 33,
+            "row": 40
+          },
+          "location": {
+            "column": 17,
+            "row": 40
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 40
+    },
+    "message": "Class StatutPret inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 40,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "UP042",
+    "end_location": {
+      "column": 24,
+      "row": 48
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import enum",
+          "end_location": {
+            "column": 12,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        },
+        {
+          "content": "(enum.StrEnum)",
+          "end_location": {
+            "column": 40,
+            "row": 48
+          },
+          "location": {
+            "column": 24,
+            "row": 48
+          }
+        }
+      ],
+      "message": "Inherit from `enum.StrEnum`"
+    },
+    "location": {
+      "column": 7,
+      "row": 48
+    },
+    "message": "Class StatutReservation inherits from both `str` and `enum.Enum`",
+    "name": "replace-str-enum",
+    "noqa_row": 48,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-str-enum"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 31,
+      "row": 29
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/schemas.py",
+    "fix": null,
+    "location": {
+      "column": 23,
+      "row": 29
+    },
+    "message": "Possible hardcoded password assigned to: \"token_type\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 29,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S324",
+    "end_location": {
+      "column": 23,
+      "row": 22
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/securite.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 22
+    },
+    "message": "Probable use of insecure hash functions in `hashlib`: `md5`",
+    "name": "hashlib-insecure-hash-function",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hashlib-insecure-hash-function"
+  },
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 77,
+      "row": 40
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/services/catalogue.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 40
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 40,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 71,
+      "row": 41
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/services/catalogue.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 41
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 41,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 19
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/app/services/tableau_de_bord.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import date, datetime, time\n\nfrom sqlalchemy import func, select\nfrom sqlalchemy.orm import Session\n\nfrom app.models import (\n    Exemplaire,\n    Livre,\n    Penalite,\n    Pret,\n    Reservation,\n    Role,\n    StatutExemplaire,\n    StatutPret,\n    StatutReservation,\n    Utilisateur,\n)\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 22
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 30,
+      "row": 43
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 43
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 115,
+      "row": 47
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 47
+    },
+    "message": "Line too long (114 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 47,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "S314",
+    "end_location": {
+      "column": 31,
+      "row": 54
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 14,
+      "row": 54
+    },
+    "message": "Using `xml` to parse untrusted data is known to be vulnerable to XML attacks; use `defusedxml` equivalents",
+    "name": "suspicious-xml-element-tree-usage",
+    "noqa_row": 54,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suspicious-xml-element-tree-usage"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 40,
+      "row": 91
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 91
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 91,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 118,
+      "row": 116
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 116
+    },
+    "message": "Line too long (117 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 116,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 112,
+      "row": 149
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 149
+    },
+    "message": "Line too long (111 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 149,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 118,
+      "row": 152
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 152
+    },
+    "message": "Line too long (117 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 152,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 120,
+      "row": 171
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 171
+    },
+    "message": "Line too long (119 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 171,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 126,
+      "row": 176
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 176
+    },
+    "message": "Line too long (125 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 176,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 22,
+      "row": 193
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 8,
+      "row": 193
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 193,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S103",
+    "end_location": {
+      "column": 32,
+      "row": 198
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 27,
+      "row": 198
+    },
+    "message": "`os.chmod` setting a permissive mask `0o777` on file or directory",
+    "name": "bad-file-permissions",
+    "noqa_row": 198,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bad-file-permissions"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 112,
+      "row": 199
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 199
+    },
+    "message": "Line too long (111 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 199,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 115,
+      "row": 200
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 200
+    },
+    "message": "Line too long (114 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 200,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 113,
+      "row": 238
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 238
+    },
+    "message": "Line too long (112 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 238,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 10,
+      "row": 243
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 243
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 243,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 23,
+      "row": 252
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 22,
+      "row": 252
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 252,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 73,
+      "row": 266
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 266
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 266,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 72,
+      "row": 268
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/campagne.py",
+    "fix": null,
+    "location": {
+      "column": 31,
+      "row": 268
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 268,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 118,
+      "row": 37
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/verifications_dast.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 37
+    },
+    "message": "Line too long (117 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 37,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 123,
+      "row": 69
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/verifications_dast.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 69
+    },
+    "message": "Line too long (122 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 69,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 114,
+      "row": 89
+    },
+    "filename": "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/verifications_dast.py",
+    "fix": null,
+    "location": {
+      "column": 111,
+      "row": 89
+    },
+    "message": "Line too long (113 > 110)",
+    "name": "line-too-long",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  }
+]

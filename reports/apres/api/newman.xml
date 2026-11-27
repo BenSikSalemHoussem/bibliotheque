@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="BiblioTech - tests de contrat API" tests="23" time="0.996">
+  <testsuite name="A01 Santé du service" id="fea76291-883a-4d01-bf21-2d2ac833e8b2" timestamp="2026-11-24T15:21:14.132Z" tests="3" failures="0" errors="0" time="0.028">
+    <testcase name="200 OK" time="0.028" classname="A01SanteDuService"/>
+    <testcase name="statut ok" time="0.028" classname="A01SanteDuService"/>
+    <testcase name="temps &lt; 500 ms" time="0.028" classname="A01SanteDuService"/>
+  </testsuite>
+  <testsuite name="A02 Connexion bibliothécaire" id="17cfa6d7-2f50-4f7f-9237-e751d42e454a" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.268">
+    <testcase name="200 OK" time="0.268" classname="A02ConnexionBibliothecaire"/>
+    <testcase name="jeton bearer + rôle" time="0.268" classname="A02ConnexionBibliothecaire"/>
+  </testsuite>
+  <testsuite name="A03 Connexion avec mauvais mot de passe" id="44314cf3-7058-4b33-a50a-be55dfae6d9e" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.261">
+    <testcase name="401 Unauthorized" time="0.261" classname="A03ConnexionAvecMauvaisMotDePasse"/>
+    <testcase name="pas de jeton" time="0.261" classname="A03ConnexionAvecMauvaisMotDePasse"/>
+  </testsuite>
+  <testsuite name="A04 Connexion adhérent" id="137acea4-8724-450e-8702-e9389c5f3ad0" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.262">
+    <testcase name="200 OK" time="0.262" classname="A04ConnexionAdherent"/>
+  </testsuite>
+  <testsuite name="A05 Recherche paginée (contrat)" id="d6630396-4d41-4c84-8926-201688a1f641" timestamp="2026-11-24T15:21:14.132Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="200 OK" time="0.015" classname="A05RecherchePagineeContrat"/>
+    <testcase name="structure de page" time="0.015" classname="A05RecherchePagineeContrat"/>
+    <testcase name="structure livre" time="0.015" classname="A05RecherchePagineeContrat"/>
+    <testcase name="Content-Type JSON" time="0.015" classname="A05RecherchePagineeContrat"/>
+  </testsuite>
+  <testsuite name="A06 Paramètre invalide -> 422" id="91840742-946b-4f1c-b297-425b19ac8a40" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="422" time="0.003" classname="A06ParametreInvalide422"/>
+  </testsuite>
+  <testsuite name="A07 Création livre sans authentification -> 401" id="eba4e2f7-f5e1-4e7d-90a7-95cd08f93a81" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="401" time="0.004" classname="A07CreationLivreSansAuthentification401"/>
+  </testsuite>
+  <testsuite name="A08 Création livre par un adhérent -> 403" id="92a70891-6ec2-4850-a794-ffd6d2424b57" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="403" time="0.009" classname="A08CreationLivreParUnAdherent403"/>
+  </testsuite>
+  <testsuite name="A09 Création livre (bibliothécaire) -> 201" id="426d1403-505b-4e6c-b8b6-d1a1820a101b" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="201 Created" time="0.018" classname="A09CreationLivreBibliothecaire201"/>
+    <testcase name="ISBN enregistré" time="0.018" classname="A09CreationLivreBibliothecaire201"/>
+  </testsuite>
+  <testsuite name="A10 ISBN en double -> 409 RM6" id="9947c77f-2a27-4ae1-97c9-7e61b54e5b35" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="409 Conflict" time="0.005" classname="A10IsbnEnDouble409Rm6"/>
+    <testcase name="règle RM6" time="0.005" classname="A10IsbnEnDouble409Rm6"/>
+  </testsuite>
+  <testsuite name="A11 ISBN invalide -> 409 RM6" id="c244fbea-6522-4061-991d-815b7e950c2b" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="409 RM6" time="0.004" classname="A11IsbnInvalide409Rm6"/>
+  </testsuite>
+  <testsuite name="A12 Ajout d'un exemplaire" id="5c547e7d-9c81-43fe-bd4d-4dde38a25fa5" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="201" time="0.009" classname="A12AjoutDunExemplaire"/>
+    <testcase name="statut DISPONIBLE" time="0.009" classname="A12AjoutDunExemplaire"/>
+  </testsuite>
+  <testsuite name="A13 Demande de prêt (adhérent)" id="57fdb4f6-1041-4a97-8cb8-81b16f29954a" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="201" time="0.014" classname="A13DemandeDePretAdherent"/>
+    <testcase name="statut DEMANDE" time="0.014" classname="A13DemandeDePretAdherent"/>
+  </testsuite>
+  <testsuite name="A14 Validation du prêt (bibliothécaire)" id="92bb4991-a53b-403c-82e4-8a44644b3e61" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="200" time="0.011" classname="A14ValidationDuPretBibliothecaire"/>
+    <testcase name="EN_COURS, échéance +14 j" time="0.011" classname="A14ValidationDuPretBibliothecaire"/>
+  </testsuite>
+  <testsuite name="A15 Retour du prêt" id="06653816-00ed-4ea7-8d13-4410b8921ecd" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="RENDU" time="0.008" classname="A15RetourDuPret"/>
+  </testsuite>
+  <testsuite name="A16 Second retour -> 409 RM8" id="bba10994-7d93-4325-83f0-36ea351b114c" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="409 RM8" time="0.004" classname="A16SecondRetour409Rm8"/>
+  </testsuite>
+  <testsuite name="A17 Tableau de bord (contrat)" id="5226e8a5-4dd1-46c4-918c-85f4a7a4092e" timestamp="2026-11-24T15:21:14.132Z" tests="3" failures="0" errors="0" time="0.034">
+    <testcase name="200" time="0.034" classname="A17TableauDeBordContrat"/>
+    <testcase name="indicateurs présents" time="0.034" classname="A17TableauDeBordContrat"/>
+    <testcase name="taux entre 0 et 100" time="0.034" classname="A17TableauDeBordContrat"/>
+  </testsuite>
+  <testsuite name="A18 Tableau de bord interdit à l'adhérent -> 403" id="495de1e7-21ed-4a9d-82f2-8a7212df5795" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="403" time="0.004" classname="A18TableauDeBordInterditALadherent403"/>
+  </testsuite>
+  <testsuite name="A19 Suppression d'un livre avec historique de prêts -> 409 (DR4)" id="e2f4cbef-1d22-43fb-96e1-10ec75fc3c55" timestamp="2026-11-24T15:21:14.132Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="409 Conflict (et non 500)" time="0.008" classname="A19SuppressionDunLivreAvecHistoriqueDePrets409Dr4"/>
+    <testcase name="règle INTEGRITE" time="0.008" classname="A19SuppressionDunLivreAvecHistoriqueDePrets409Dr4"/>
+  </testsuite>
+  <testsuite name="A20 Le livre et son historique sont conservés" id="f9f506f2-87af-45c2-af39-9c39d447c9b2" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="200" time="0.006" classname="A20LeLivreEtSonHistoriqueSontConserves"/>
+  </testsuite>
+  <testsuite name="A21 Création d'un livre sans prêt" id="dd40c585-c83f-4c5c-9822-2fae97612eda" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="201" time="0.009" classname="A21CreationDunLivreSansPret"/>
+  </testsuite>
+  <testsuite name="A22 Suppression d'un livre sans historique -> 204" id="328a34f8-16e1-4e68-8a18-d2447afa03fa" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="204 No Content" time="0.008" classname="A22SuppressionDunLivreSansHistorique204"/>
+  </testsuite>
+  <testsuite name="A23 Livre supprimé -> 404" id="2ba2ecaa-5b7a-4ea9-abd2-2f6c428ed69b" timestamp="2026-11-24T15:21:14.132Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="404" time="0.004" classname="A23LivreSupprime404"/>
+  </testsuite>
+</testsuites>

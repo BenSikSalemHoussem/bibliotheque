@@ -1,0 +1,7 @@
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p bibliotech-portabilite --env-file /var/folders/l6/6df_w7_x5w37_4hw98ttrfh80000gq/T/tmpajieum_l/.env ps
+# code retour 0, durée 0 s
+
+NAME                           IMAGE                        COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+bibliotech-portabilite-app-1   bibliotech-portabilite-app   "sh -c 'python -m sc…"   app       35 seconds ago   Up 29 seconds (healthy)   127.0.0.1:8100->8000/tcp
+bibliotech-portabilite-db-1    postgres:17-alpine           "docker-entrypoint.s…"   db        35 seconds ago   Up 35 seconds (healthy)   5432/tcp
+

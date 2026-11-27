@@ -1,0 +1,188 @@
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p bibliotech-portabilite --env-file /var/folders/l6/6df_w7_x5w37_4hw98ttrfh80000gq/T/tmpajieum_l/.env up --build -d --wait
+# code retour 0, durée 34 s
+
+#1 [internal] load local bake definitions
+#1 reading from stdin 676B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 818B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.13-slim@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 148.26kB 0.0s done
+#6 DONE 0.0s
+
+#7 [2/7] WORKDIR /srv/bibliotech
+#7 CACHED
+
+#8 [3/7] RUN useradd --create-home --uid 1000 bibliotech
+#8 CACHED
+
+#9 [4/7] COPY requirements.txt .
+#9 CACHED
+
+#10 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [6/7] COPY app ./app
+#11 DONE 1.2s
+
+#12 [7/7] COPY scripts ./scripts
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers 0.0s done
+#13 writing image sha256:3e44f13decf447b4abc68c6b9fed50bd4983a7062059096107501da21a22e0c7 done
+#13 naming to docker.io/library/bibliotech-portabilite-app done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+
+ Image postgres:17-alpine Pulling 
+ 881fc932939e Pulling fs layer 0B
+ 5bc1f3ef349d Pulling fs layer 0B
+ 329a9259bb19 Pulling fs layer 0B
+ 3bfefdb8e856 Pulling fs layer 0B
+ c795bf66a383 Pulling fs layer 0B
+ 517559d123bd Pulling fs layer 0B
+ 3834788888c5 Pulling fs layer 0B
+ 347a7fa9ed72 Pulling fs layer 0B
+ b88a5d98edb6 Pulling fs layer 0B
+ 3bfefdb8e856 Waiting 0B
+ c795bf66a383 Waiting 0B
+ 517559d123bd Waiting 0B
+ 3834788888c5 Waiting 0B
+ 347a7fa9ed72 Waiting 0B
+ b88a5d98edb6 Waiting 0B
+ 881fc932939e Downloading 48.55kB
+ 881fc932939e Download complete 0B
+ 881fc932939e Extracting 65.54kB
+ 5bc1f3ef349d Downloading 992B
+ 5bc1f3ef349d Verifying Checksum 0B
+ 5bc1f3ef349d Download complete 0B
+ 329a9259bb19 Downloading 15.78kB
+ 329a9259bb19 Download complete 0B
+ 881fc932939e Extracting 1.311MB
+ c795bf66a383 Downloading 529.6kB
+ 3bfefdb8e856 Downloading 116B
+ 3bfefdb8e856 Verifying Checksum 0B
+ 3bfefdb8e856 Download complete 0B
+ 881fc932939e Extracting 3.277MB
+ 881fc932939e Extracting 3.854MB
+ 881fc932939e Extracting 3.854MB
+ c795bf66a383 Downloading 9.013MB
+ 517559d123bd Downloading 3.497kB
+ 517559d123bd Downloading 9.998kB
+ 517559d123bd Verifying Checksum 0B
+ 517559d123bd Download complete 0B
+ c795bf66a383 Downloading 21.2MB
+ 881fc932939e Pull complete 0B
+ 3834788888c5 Downloading 170B
+ 3834788888c5 Verifying Checksum 0B
+ 3834788888c5 Download complete 0B
+ 5bc1f3ef349d Extracting 992B
+ 5bc1f3ef349d Extracting 992B
+ 5bc1f3ef349d Pull complete 0B
+ 329a9259bb19 Extracting 32.77kB
+ 347a7fa9ed72 Downloading 3.497kB
+ 347a7fa9ed72 Downloading 6.105kB
+ 347a7fa9ed72 Verifying Checksum 0B
+ 347a7fa9ed72 Download complete 0B
+ 329a9259bb19 Extracting 901.1kB
+ 329a9259bb19 Extracting 901.1kB
+ c795bf66a383 Downloading 28.68MB
+ 329a9259bb19 Pull complete 0B
+ 3bfefdb8e856 Extracting 116B
+ 3bfefdb8e856 Extracting 116B
+ 3bfefdb8e856 Pull complete 0B
+ b88a5d98edb6 Download complete 0B
+ c795bf66a383 Downloading 36.68MB
+ c795bf66a383 Downloading 45.19MB
+ c795bf66a383 Downloading 59.5MB
+ c795bf66a383 Downloading 74.87MB
+ c795bf66a383 Downloading 83.38MB
+ c795bf66a383 Downloading 93.45MB
+ c795bf66a383 Downloading 105.6MB
+ c795bf66a383 Verifying Checksum 0B
+ c795bf66a383 Download complete 0B
+ c795bf66a383 Extracting 557.1kB
+ c795bf66a383 Extracting 2.228MB
+ c795bf66a383 Extracting 6.685MB
+ c795bf66a383 Extracting 12.81MB
+ c795bf66a383 Extracting 18.94MB
+ c795bf66a383 Extracting 25.07MB
+ c795bf66a383 Extracting 30.64MB
+ c795bf66a383 Extracting 36.21MB
+ c795bf66a383 Extracting 41.22MB
+ c795bf66a383 Extracting 46.79MB
+ c795bf66a383 Extracting 52.36MB
+ c795bf66a383 Extracting 55.15MB
+ c795bf66a383 Extracting 56.26MB
+ c795bf66a383 Extracting 58.49MB
+ c795bf66a383 Extracting 60.72MB
+ c795bf66a383 Extracting 63.5MB
+ c795bf66a383 Extracting 67.96MB
+ c795bf66a383 Extracting 71.3MB
+ c795bf66a383 Extracting 75.2MB
+ c795bf66a383 Extracting 80.77MB
+ c795bf66a383 Extracting 81.89MB
+ c795bf66a383 Extracting 82.44MB
+ c795bf66a383 Extracting 83MB
+ c795bf66a383 Extracting 84.67MB
+ c795bf66a383 Extracting 86.34MB
+ c795bf66a383 Extracting 88.57MB
+ c795bf66a383 Extracting 90.8MB
+ c795bf66a383 Extracting 92.47MB
+ c795bf66a383 Extracting 94.7MB
+ c795bf66a383 Extracting 97.48MB
+ c795bf66a383 Extracting 99.16MB
+ c795bf66a383 Extracting 103.1MB
+ c795bf66a383 Extracting 108.1MB
+ c795bf66a383 Extracting 112MB
+ c795bf66a383 Extracting 112.6MB
+ c795bf66a383 Pull complete 0B
+ 517559d123bd Extracting 9.998kB
+ 517559d123bd Extracting 9.998kB
+ 517559d123bd Pull complete 0B
+ 3834788888c5 Extracting 170B
+ 3834788888c5 Extracting 170B
+ 3834788888c5 Pull complete 0B
+ 347a7fa9ed72 Extracting 6.105kB
+ 347a7fa9ed72 Extracting 6.105kB
+ 347a7fa9ed72 Pull complete 0B
+ b88a5d98edb6 Extracting 186B
+ b88a5d98edb6 Extracting 186B
+ b88a5d98edb6 Pull complete 0B
+ Image postgres:17-alpine Pulled 
+ Image bibliotech-portabilite-app Building 
+ Image bibliotech-portabilite-app Built 
+ Network bibliotech-portabilite_default Creating 
+ Network bibliotech-portabilite_default Created 
+ Volume bibliotech-portabilite_donnees_pg Creating 
+ Volume bibliotech-portabilite_donnees_pg Created 
+ Container bibliotech-portabilite-db-1 Creating 
+ Container bibliotech-portabilite-db-1 Created 
+ Container bibliotech-portabilite-app-1 Creating 
+ Container bibliotech-portabilite-app-1 Created 
+ Container bibliotech-portabilite-db-1 Starting 
+ Container bibliotech-portabilite-db-1 Started 
+ Container bibliotech-portabilite-db-1 Waiting 
+ Container bibliotech-portabilite-db-1 Healthy 
+ Container bibliotech-portabilite-app-1 Starting 
+ Container bibliotech-portabilite-app-1 Started 
+ Container bibliotech-portabilite-app-1 Waiting 
+ Container bibliotech-portabilite-db-1 Waiting 
+ Container bibliotech-portabilite-db-1 Healthy 
+ Container bibliotech-portabilite-app-1 Healthy 

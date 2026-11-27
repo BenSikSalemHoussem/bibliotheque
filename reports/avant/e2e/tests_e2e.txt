@@ -1,0 +1,5 @@
+......................ssssssss                                           [100%]
+- Generated html report: file:///Users/houssem.bensiksalem/Downloads/test%20folder/projet%20Qualit%C3%A9%20logicielle%20et%20automatisation%20des%20tests/reports/avant/e2e/tests_e2e.html -
+=========================== short test summary info ============================
+SKIPPED [8] tests/e2e/test_parcours.py:110: audit axe réalisé une fois (Chromium)
+22 passed, 8 skipped in 51.58s

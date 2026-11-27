@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="10" time="0.941" timestamp="2026-11-24T15:44:52.242833+01:00" hostname="MN-1111-MAC.local"><testcase classname="tests.reliability.test_fiabilite" name="test_f01_validation_atomique_en_cas_de_panne" time="0.152"><failure message="AssertionError: état incohérent : (&lt;StatutPret.EN_COURS: 'EN_COURS'&gt;, &lt;StatutExemplaire.DISPONIBLE: 'DISPONIBLE'&gt;)&#10;assert (&lt;StatutPret....'DISPONIBLE'&gt;) == (&lt;StatutPret....'DISPONIBLE'&gt;)&#10;  &#10;  At index 0 diff: &lt;StatutPret.EN_COURS: 'EN_COURS'&gt; != &lt;StatutPret.DEMANDE: 'DEMANDE'&gt;&#10;  Use -v to get more diff">client = &lt;starlette.testclient.TestClient object at 0x1056a5fd0&gt;
+h = {'admin': {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxN...IUzI1NiJ9.eyJzdWIiOiI1Iiwicm9sZSI6IkFESEVSRU5UIiwiZXhwIjoxNzk4MTIzNDkyfQ.FysoVCIFzUVYrX7fnhSgI_IJVPfxc64xu1NC5CAVW8w'}}
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+comptes = {'admin': &lt;app.models.Utilisateur object at 0x1057b8910&gt;, 'biblio': &lt;app.models.Utilisateur object at 0x1057b8cd0&gt;, 'adherent': &lt;app.models.Utilisateur object at 0x1056b15b0&gt;, 'adherent2': &lt;app.models.Utilisateur object at 0x1056b1940&gt;}
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1057c1e00&gt;
+
+    def test_f01_validation_atomique_en_cas_de_panne(client, h, catalogue, comptes, monkeypatch):
+        """Une panne pendant la validation ne doit laisser ni prêt EN_COURS ni exemplaire incohérent."""
+        ex = catalogue["exemplaires"]["l2"]
+        pret_id = client.post("/api/prets", json={"exemplaire_id": ex}, headers=h["adherent"]).json()["id"]
+    
+        monkeypatch.setattr(service, "journaliser", _panne)
+        with database.SessionLocal() as db:
+            with pytest.raises(PanneSimulee):
+                service.valider_pret(db, pret_id, comptes["biblio"])
+    
+        with database.SessionLocal() as db:
+            pret, exemplaire = db.get(Pret, pret_id), db.get(Exemplaire, ex)
+            etat = (pret.statut, exemplaire.statut)
+&gt;       assert etat == (StatutPret.DEMANDE, StatutExemplaire.DISPONIBLE), f"état incohérent : {etat}"
+E       AssertionError: état incohérent : (&lt;StatutPret.EN_COURS: 'EN_COURS'&gt;, &lt;StatutExemplaire.DISPONIBLE: 'DISPONIBLE'&gt;)
+E       assert (&lt;StatutPret....'DISPONIBLE'&gt;) == (&lt;StatutPret....'DISPONIBLE'&gt;)
+E         
+E         At index 0 diff: &lt;StatutPret.EN_COURS: 'EN_COURS'&gt; != &lt;StatutPret.DEMANDE: 'DEMANDE'&gt;
+E         Use -v to get more diff
+
+tests/reliability/test_fiabilite.py:42: AssertionError</failure></testcase><testcase classname="tests.reliability.test_fiabilite" name="test_f02_retour_atomique_en_cas_de_panne" time="0.082"><failure message="AssertionError: état incohérent : (&lt;StatutPret.RENDU: 'RENDU'&gt;, &lt;StatutExemplaire.PRETE: 'PRETE'&gt;)&#10;assert (&lt;StatutPret....ETE: 'PRETE'&gt;) == (&lt;StatutPret....ETE: 'PRETE'&gt;)&#10;  &#10;  At index 0 diff: &lt;StatutPret.RENDU: 'RENDU'&gt; != &lt;StatutPret.EN_COURS: 'EN_COURS'&gt;&#10;  Use -v to get more diff">client = &lt;starlette.testclient.TestClient object at 0x1059165d0&gt;
+h = {'admin': {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxN...IUzI1NiJ9.eyJzdWIiOiI1Iiwicm9sZSI6IkFESEVSRU5UIiwiZXhwIjoxNzk4MTIzNDkyfQ.FysoVCIFzUVYrX7fnhSgI_IJVPfxc64xu1NC5CAVW8w'}}
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+comptes = {'admin': &lt;app.models.Utilisateur object at 0x1059c7e30&gt;, 'biblio': &lt;app.models.Utilisateur object at 0x1059d6890&gt;, 'adherent': &lt;app.models.Utilisateur object at 0x1059d7af0&gt;, 'adherent2': &lt;app.models.Utilisateur object at 0x105957380&gt;}
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1057c0640&gt;
+
+    def test_f02_retour_atomique_en_cas_de_panne(client, h, catalogue, comptes, monkeypatch):
+        ex = catalogue["exemplaires"]["l2"]
+        pret_id = client.post("/api/prets", headers=h["biblio"], json={
+            "exemplaire_id": ex, "adherent_id": comptes["adherent"].id}).json()["id"]
+    
+        monkeypatch.setattr(service, "journaliser", _panne)
+        with database.SessionLocal() as db:
+            with pytest.raises(PanneSimulee):
+                service.retourner_pret(db, pret_id, comptes["biblio"])
+    
+        with database.SessionLocal() as db:
+            etat = (db.get(Pret, pret_id).statut, db.get(Exemplaire, ex).statut)
+&gt;       assert etat == (StatutPret.EN_COURS, StatutExemplaire.PRETE), f"état incohérent : {etat}"
+E       AssertionError: état incohérent : (&lt;StatutPret.RENDU: 'RENDU'&gt;, &lt;StatutExemplaire.PRETE: 'PRETE'&gt;)
+E       assert (&lt;StatutPret....ETE: 'PRETE'&gt;) == (&lt;StatutPret....ETE: 'PRETE'&gt;)
+E         
+E         At index 0 diff: &lt;StatutPret.RENDU: 'RENDU'&gt; != &lt;StatutPret.EN_COURS: 'EN_COURS'&gt;
+E         Use -v to get more diff
+
+tests/reliability/test_fiabilite.py:57: AssertionError</failure></testcase><testcase classname="tests.reliability.test_fiabilite" name="test_f03_double_validation_concurrente" time="0.076"><failure message="AssertionError: 2 prêts actifs sur le même exemplaire&#10;assert 2 == 1&#10; +  where 2 = len([&lt;app.models.Pret object at 0x1059e75c0&gt;, &lt;app.models.Pret object at 0x1059e73e0&gt;])">client = &lt;starlette.testclient.TestClient object at 0x1059174d0&gt;
+h = {'admin': {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxN...IUzI1NiJ9.eyJzdWIiOiI1Iiwicm9sZSI6IkFESEVSRU5UIiwiZXhwIjoxNzk4MTIzNDkyfQ.FysoVCIFzUVYrX7fnhSgI_IJVPfxc64xu1NC5CAVW8w'}}
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+comptes = {'admin': &lt;app.models.Utilisateur object at 0x105a45b30&gt;, 'biblio': &lt;app.models.Utilisateur object at 0x105a454f0&gt;, 'adherent': &lt;app.models.Utilisateur object at 0x105a453b0&gt;, 'adherent2': &lt;app.models.Utilisateur object at 0x105a45310&gt;}
+db = &lt;sqlalchemy.orm.session.Session object at 0x1059e58b0&gt;
+
+    def test_f03_double_validation_concurrente(client, h, catalogue, comptes, db):
+        """Deux bibliothécaires valident en même temps deux demandes sur le même exemplaire.
+    
+        La session B a lu l'exemplaire (DISPONIBLE) avant que A ne le prête : c'est
+        l'entrelacement typique d'une situation de concurrence. Un seul prêt doit aboutir.
+        """
+        ex = catalogue["exemplaires"]["l2"]
+        p1 = Pret(exemplaire_id=ex, adherent_id=comptes["adherent"].id, statut=StatutPret.DEMANDE)
+        p2 = Pret(exemplaire_id=ex, adherent_id=comptes["adherent2"].id, statut=StatutPret.DEMANDE)
+        db.add_all([p1, p2])
+        db.commit()
+    
+        session_a, session_b = database.SessionLocal(), database.SessionLocal()
+        try:
+            lus_par_b = (session_b.get(Pret, p2.id), session_b.get(Exemplaire, ex))  # lecture « périmée »
+            assert lus_par_b[1].statut == StatutExemplaire.DISPONIBLE
+            service.valider_pret(session_a, p1.id, comptes["biblio"])
+            try:
+                service.valider_pret(session_b, p2.id, comptes["biblio"])
+            except Exception:  # noqa: BLE001  refus attendu (RM3)
+                session_b.rollback()
+        finally:
+            session_a.close()
+            session_b.close()
+    
+        with database.SessionLocal() as verif:
+            en_cours = verif.scalars(select(Pret).where(Pret.exemplaire_id == ex,
+                                                        Pret.statut == StatutPret.EN_COURS)).all()
+&gt;       assert len(en_cours) == 1, f"{len(en_cours)} prêts actifs sur le même exemplaire"
+E       AssertionError: 2 prêts actifs sur le même exemplaire
+E       assert 2 == 1
+E        +  where 2 = len([&lt;app.models.Pret object at 0x1059e75c0&gt;, &lt;app.models.Pret object at 0x1059e73e0&gt;])
+
+tests/reliability/test_fiabilite.py:88: AssertionError</failure></testcase><testcase classname="tests.reliability.test_fiabilite" name="test_f04_service_externe_en_panne" time="0.072"><failure message="assert 404 == 503&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x1057c22c0&gt;
+h = {'admin': {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxN...IUzI1NiJ9.eyJzdWIiOiI1Iiwicm9sZSI6IkFESEVSRU5UIiwiZXhwIjoxNzk4MTIzNDkyfQ.FysoVCIFzUVYrX7fnhSgI_IJVPfxc64xu1NC5CAVW8w'}}
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x105a5c3b0&gt;
+
+    def test_f04_service_externe_en_panne(client, h, monkeypatch):
+        """Open Library injoignable : réponse 503 explicite, pas de blocage ni de 404 trompeur."""
+        import requests
+    
+        from app.integrations import openlibrary
+    
+        def injoignable(*args, **kwargs):
+            raise requests.exceptions.ConnectionError("réseau coupé")
+    
+        monkeypatch.setattr(openlibrary.requests, "get", injoignable)
+        r = client.get("/api/openlibrary/9782070360024", headers=h["biblio"])
+&gt;       assert r.status_code == 503
+E       assert 404 == 503
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+tests/reliability/test_fiabilite.py:102: AssertionError</failure></testcase><testcase classname="tests.reliability.test_fiabilite" name="test_f05_donnees_persistantes_apres_redemarrage" time="0.089" /><testcase classname="tests.reliability.test_fiabilite" name="test_f06_retour_idempotent" time="0.088" /><testcase classname="tests.reliability.test_fiabilite" name="test_f07_entrees_malformees[{pas du json-application/json]" time="0.057" /><testcase classname="tests.reliability.test_fiabilite" name="test_f07_entrees_malformees[-application/json]" time="0.079" /><testcase classname="tests.reliability.test_fiabilite" name="test_f07_entrees_malformees[contenu2-text/plain]" time="0.059" /><testcase classname="tests.reliability.test_fiabilite" name="test_f08_rollback_apres_erreur_d_integrite" time="0.068" /></testsuite></testsuites>

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-24T16:23:44",
+  "P1": {
+    "build_et_demarrage_code": 0,
+    "sante_ok_apres_s": 0.1,
+    "postgresql": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (A",
+    "livres_en_base": 10000,
+    "dast_conformes": "12/12",
+    "newman_assertions": "38/38"
+  },
+  "P2": {
+    "code": 0,
+    "image": "python:3.11-slim (Debian Linux)",
+    "resume_pytest": "175 passed in 14.83s"
+  }
+}

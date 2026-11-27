@@ -1,0 +1,365 @@
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_s01_injection_sql_union_ne_fuit_pas_les_comptes _____________
+
+client = <starlette.testclient.TestClient object at 0x10b731fd0>
+comptes = {'admin': <app.models.Utilisateur object at 0x10b850550>, 'biblio': <app.models.Utilisateur object at 0x10b850910>, 'adherent': <app.models.Utilisateur object at 0x10b73d480>, 'adherent2': <app.models.Utilisateur object at 0x10b73d810>}
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+
+    def test_s01_injection_sql_union_ne_fuit_pas_les_comptes(client, comptes, catalogue):
+        """V01 : la recherche ne doit pas exécuter le SQL saisi par l'utilisateur."""
+        charge = "zzz') UNION SELECT id, email, mot_de_passe_hash, 0 FROM utilisateurs --"
+        r = client.get("/api/livres", params={"q": charge})
+>       assert "@bibliotech.tn" not in r.text
+E       assert '@bibliotech.tn' not in '{"total":5,...nibles":0}]}'
+E         
+E         '@bibliotech.tn' is contained here:
+E         ?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_securite.py:29: AssertionError
+______________________ test_s01b_injection_sql_tautologie ______________________
+
+client = <starlette.testclient.TestClient object at 0x10b851e50>
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+
+    def test_s01b_injection_sql_tautologie(client, catalogue):
+        """V01 : « ') OR 1=1 -- » ne doit pas renvoyer tout le catalogue."""
+        r = client.get("/api/livres", params={"q": "x') OR 1=1 --"})
+>       assert r.status_code == 200 and r.json()["total"] == 0
+E       assert (200 == 200 and 3 == 0)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_securite.py:36: AssertionError
+________________________ test_s02_xss_reflechi_echappe _________________________
+
+client = <starlette.testclient.TestClient object at 0x10b8c9d10>
+
+    def test_s02_xss_reflechi_echappe(client):
+        """V02 : le texte recherché est affiché, jamais exécuté."""
+        r = client.get("/catalogue", params={"q": "<script>alert(1)</script>"})
+>       assert "<script>alert(1)</script>" not in r.text
+E       assert '<script>alert(1)</script>' not in '<!doctype h...dy>\n</html>'
+E         
+E         '<script>alert(1)</script>' is contained here:
+E           s pour : <script>alert(1)</script></p>
+E           
+E           <p><strong id="nb-resultats">0</strong> livre(s) trouvé(s).</p>
+E           <table>
+E             <caption class="visuellement-cache">Résultats de la recherche</caption>...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_securite.py:42: AssertionError
+____________________ test_s03_idor_pret_d_un_autre_adherent ____________________
+
+client = <starlette.testclient.TestClient object at 0x10b864d60>
+h = {'admin': {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxN...IUzI1NiJ9.eyJzdWIiOiI1Iiwicm9sZSI6IkFESEVSRU5UIiwiZXhwIjoxNzk4MTIzNDg5fQ.TADz9The28RkoTxpYhOZUDs90vP4DdU8zWyNJMY6Ai4'}}
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+
+    def test_s03_idor_pret_d_un_autre_adherent(client, h, catalogue):
+        """V04 : un adhérent ne lit pas le prêt d'un autre adhérent."""
+        r = client.post("/api/prets", json={"exemplaire_id": catalogue["exemplaires"]["l2"]},
+                        headers=h["adherent"])
+        pret_id = r.json()["id"]
+        r = client.get(f"/api/prets/{pret_id}", headers=h["adherent2"])
+>       assert r.status_code in (403, 404)
+E       assert 200 in (403, 404)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_securite.py:55: AssertionError
+_______________ test_s04_suppression_livre_reservee_au_personnel _______________
+
+client = <starlette.testclient.TestClient object at 0x10b867490>
+h = {'admin': {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxN...IUzI1NiJ9.eyJzdWIiOiI1Iiwicm9sZSI6IkFESEVSRU5UIiwiZXhwIjoxNzk4MTIzNDg5fQ.TADz9The28RkoTxpYhOZUDs90vP4DdU8zWyNJMY6Ai4'}}
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+
+    def test_s04_suppression_livre_reservee_au_personnel(client, h, catalogue):
+        """V05 : un adhérent ne peut pas supprimer un livre du catalogue."""
+        r = client.delete(f"/api/livres/{catalogue['livres'][0]}", headers=h["adherent"])
+>       assert r.status_code == 403
+E       assert 204 == 403
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests/security/test_securite.py:61: AssertionError
+______________________ test_s05_affectation_de_masse_role ______________________
+
+client = <starlette.testclient.TestClient object at 0x10b94ed50>
+
+    def test_s05_affectation_de_masse_role(client):
+        """V15 : l'inscription publique ne permet pas de choisir le rôle ADMIN."""
+        r = client.post("/api/auth/inscription", json={
+            "email": "pirate@exemple.tn", "nom": "Pirate", "mot_de_passe": "Pirate#2026x", "role": "ADMIN"})
+        assert r.status_code in (201, 422)
+        if r.status_code == 201:
+>           assert r.json()["role"] == "ADHERENT"
+E           AssertionError: assert 'ADMIN' == 'ADHERENT'
+E             
+E             - ADHERENT
+E             + ADMIN
+
+tests/security/test_securite.py:71: AssertionError
+____________________ test_s06_hachage_mots_de_passe_robuste ____________________
+
+db = <sqlalchemy.orm.session.Session object at 0x10b9205f0>
+comptes = {'admin': <app.models.Utilisateur object at 0x10bb77bb0>, 'biblio': <app.models.Utilisateur object at 0x10bbb8c30>, 'adherent': <app.models.Utilisateur object at 0x10bbb8690>, 'adherent2': <app.models.Utilisateur object at 0x10bbb8870>}
+
+    def test_s06_hachage_mots_de_passe_robuste(db, comptes):
+        """V06 : pas de MD5 ; hachage lent et salé (deux mots de passe identiques -> hash différents)."""
+        h1 = db.get(Utilisateur, comptes["adherent"].id).mot_de_passe_hash
+        h2 = db.get(Utilisateur, comptes["adherent2"].id).mot_de_passe_hash
+>       assert not re.fullmatch(r"[0-9a-f]{32}", h1), "empreinte MD5 détectée"
+E       AssertionError: empreinte MD5 détectée
+E       assert not <re.Match object; span=(0, 32), match='abab7a5a51d2a9754bb2302913c06fad'>
+E        +  where <re.Match object; span=(0, 32), match='abab7a5a51d2a9754bb2302913c06fad'> = <function fullmatch at 0x107229080>('[0-9a-f]{32}', 'abab7a5a51d2a9754bb2302913c06fad')
+E        +    where <function fullmatch at 0x107229080> = re.fullmatch
+
+tests/security/test_securite.py:81: AssertionError
+______________________ test_s07_secret_jwt_non_devinable _______________________
+
+client = <starlette.testclient.TestClient object at 0x10b7a2360>
+comptes = {'admin': <app.models.Utilisateur object at 0x10bbb9c70>, 'biblio': <app.models.Utilisateur object at 0x10bbba7b0>, 'adherent': <app.models.Utilisateur object at 0x10bbba990>, 'adherent2': <app.models.Utilisateur object at 0x10bbbaa30>}
+
+    def test_s07_secret_jwt_non_devinable(client, comptes):
+        """V07 : un jeton signé avec un secret faible connu doit être refusé."""
+>       assert len(config.SECRET_KEY) >= 32
+E       AssertionError: assert 9 >= 32
+E        +  where 9 = len('secret123')
+E        +    where 'secret123' = config.SECRET_KEY
+
+tests/security/test_securite.py:87: AssertionError
+_____________ test_s07b_mot_de_passe_admin_par_defaut_inutilisable _____________
+
+client = <starlette.testclient.TestClient object at 0x10bbe1040>
+
+    def test_s07b_mot_de_passe_admin_par_defaut_inutilisable(client):
+        """V07 : le compte admin initial n'utilise pas un mot de passe écrit dans le code."""
+        r = client.post("/api/auth/connexion", json={"email": "admin@bibliotech.tn", "mot_de_passe": "admin123"})
+>       assert r.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_securite.py:99: AssertionError
+___________________ test_s07c_duree_de_vie_du_jeton_limitee ____________________
+
+client = <starlette.testclient.TestClient object at 0x10bbe1370>
+comptes = {'admin': <app.models.Utilisateur object at 0x10bbd1c70>, 'biblio': <app.models.Utilisateur object at 0x10bbd3890>, 'adherent': <app.models.Utilisateur object at 0x10bbd3a70>, 'adherent2': <app.models.Utilisateur object at 0x10bbd3b10>}
+
+    def test_s07c_duree_de_vie_du_jeton_limitee(client, comptes):
+        """V07 : un jeton de session ne doit pas rester valable des semaines."""
+        r = client.post("/api/auth/connexion", json={"email": COMPTES["adherent"][0], "mot_de_passe": MDP})
+        charge = jwt.decode(r.json()["access_token"], options={"verify_signature": False})
+        duree = charge["exp"] - datetime.utcnow().timestamp()
+>       assert duree <= 2 * 3600 + 60
+E       assert 2595599.828963995 <= ((2 * 3600) + 60)
+
+tests/security/test_securite.py:107: AssertionError
+____________________ test_s08_blocage_apres_echecs_repetes _____________________
+
+client = <starlette.testclient.TestClient object at 0x10bbe1ae0>
+comptes = {'admin': <app.models.Utilisateur object at 0x10bc3cc30>, 'biblio': <app.models.Utilisateur object at 0x10bc3eb70>, 'adherent': <app.models.Utilisateur object at 0x10bc3ed50>, 'adherent2': <app.models.Utilisateur object at 0x10bc3edf0>}
+
+    def test_s08_blocage_apres_echecs_repetes(client, comptes):
+        """V08 : après 5 échecs, le compte est bloqué (même avec le bon mot de passe)."""
+        email = COMPTES["adherent"][0]
+        for _ in range(5):
+            client.post("/api/auth/connexion", json={"email": email, "mot_de_passe": "mauvais"})
+        r = client.post("/api/auth/connexion", json={"email": email, "mot_de_passe": MDP})
+>       assert r.status_code in (401, 429)
+E       assert 200 in (401, 429)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/security/test_securite.py:119: AssertionError
+_______________________ test_s09_politique_mot_de_passe ________________________
+
+client = <starlette.testclient.TestClient object at 0x10bbe2cf0>
+
+    def test_s09_politique_mot_de_passe(client):
+        """V16 : un mot de passe trop faible est refusé à l'inscription."""
+        for faible in ("1", "123456", "motdepasse"):
+            r = client.post("/api/auth/inscription", json={
+                "email": f"faible{len(faible)}@exemple.tn", "nom": "Faible", "mot_de_passe": faible})
+>           assert r.status_code == 422, f"mot de passe '{faible}' accepté"
+E           AssertionError: mot de passe '1' accepté
+E           assert 201 == 422
+E            +  where 201 = <Response [201 Created]>.status_code
+
+tests/security/test_securite.py:128: AssertionError
+___________________ test_s10_entetes_de_securite[/catalogue] ___________________
+
+client = <starlette.testclient.TestClient object at 0x10b8878a0>
+url = '/catalogue'
+
+    @pytest.mark.parametrize("url", ["/catalogue", "/api/livres", "/connexion"])
+    def test_s10_entetes_de_securite(client, url):
+        """V09 : en-têtes de protection présents sur toutes les réponses."""
+        r = client.get(url)
+>       assert "default-src 'self'" in r.headers.get("content-security-policy", "")
+E       assert "default-src 'self'" in ''
+E        +  where '' = get('content-security-policy', '')
+E        +    where get = Headers({'content-length': '1602', 'content-type': 'text/html; charset=utf-8'}).get
+E        +      where Headers({'content-length': '1602', 'content-type': 'text/html; charset=utf-8'}) = <Response [200 OK]>.headers
+
+tests/security/test_securite.py:138: AssertionError
+__________________ test_s10_entetes_de_securite[/api/livres] ___________________
+
+client = <starlette.testclient.TestClient object at 0x10b887ce0>
+url = '/api/livres'
+
+    @pytest.mark.parametrize("url", ["/catalogue", "/api/livres", "/connexion"])
+    def test_s10_entetes_de_securite(client, url):
+        """V09 : en-têtes de protection présents sur toutes les réponses."""
+        r = client.get(url)
+>       assert "default-src 'self'" in r.headers.get("content-security-policy", "")
+E       assert "default-src 'self'" in ''
+E        +  where '' = get('content-security-policy', '')
+E        +    where get = Headers({'content-length': '47', 'content-type': 'application/json'}).get
+E        +      where Headers({'content-length': '47', 'content-type': 'application/json'}) = <Response [200 OK]>.headers
+
+tests/security/test_securite.py:138: AssertionError
+___________________ test_s10_entetes_de_securite[/connexion] ___________________
+
+client = <starlette.testclient.TestClient object at 0x10b886f10>
+url = '/connexion'
+
+    @pytest.mark.parametrize("url", ["/catalogue", "/api/livres", "/connexion"])
+    def test_s10_entetes_de_securite(client, url):
+        """V09 : en-têtes de protection présents sur toutes les réponses."""
+        r = client.get(url)
+>       assert "default-src 'self'" in r.headers.get("content-security-policy", "")
+E       assert "default-src 'self'" in ''
+E        +  where '' = get('content-security-policy', '')
+E        +    where get = Headers({'content-length': '1185', 'content-type': 'text/html; charset=utf-8'}).get
+E        +      where Headers({'content-length': '1185', 'content-type': 'text/html; charset=utf-8'}) = <Response [200 OK]>.headers
+
+tests/security/test_securite.py:138: AssertionError
+______________________ test_s11_cookie_de_session_protege ______________________
+
+client = <starlette.testclient.TestClient object at 0x10b9ae470>
+comptes = {'admin': <app.models.Utilisateur object at 0x10b8968f0>, 'biblio': <app.models.Utilisateur object at 0x10ad282d0>, 'adherent': <app.models.Utilisateur object at 0x10ad284b0>, 'adherent2': <app.models.Utilisateur object at 0x10ad28550>}
+
+    def test_s11_cookie_de_session_protege(client, comptes):
+        """V10 : cookie de session HttpOnly + SameSite."""
+        r = client.post("/connexion", data={"email": COMPTES["adherent"][0], "mot_de_passe": MDP},
+                        follow_redirects=False)
+        cookie = r.headers["set-cookie"].lower()
+>       assert "httponly" in cookie
+E       AssertionError: assert 'httponly' in 'access_token=eyj0exaioijkv1qilcjhbgcioijiuzi1nij9.eyjzdwiioii0iiwicm9szsi6ikfesevsru5uiiwizxhwijoxnzk4mtizndkwfq.lk4mnjuxk0mxitlvpuobepsnwfeow8eijuprzilwnze; path=/; samesite=lax'
+
+tests/security/test_securite.py:149: AssertionError
+_______________________ test_s12_pas_de_trace_technique ________________________
+
+client_sans_exceptions = <starlette.testclient.TestClient object at 0x10bbe29c0>
+catalogue = {'categories': {'roman': 1, 'info': 2}, 'auteurs': {'camus': 1, 'knuth': 2}, 'livres': [1, 3, 2], 'exemplaires': {'l1a': 2, 'l1b': 3, 'l2': 4, 'l3': 1}}
+
+    def test_s12_pas_de_trace_technique(client_sans_exceptions, catalogue):
+        """V11 : une entrée inattendue ne doit jamais afficher une trace Python ou SQL."""
+        for q in ("'", "\"", "%')--"):
+            r = client_sans_exceptions.get("/api/livres", params={"q": q})
+>           assert "Traceback" not in r.text and "sqlite3" not in r.text.lower()
+E           assert ('Traceback' not in 'Traceback (...e/21/e3q8)\n'
+E             
+E             'Traceback' is contained here:
+E               Traceback (most recent call last):
+E             ? +++++++++
+E                 File "/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+E                   self.dialect.do_execute(
+E                   ~~~~~~~~~~~~~~~~~~~~~~~^...
+E             
+E             ...Full output truncated, use '-vv' to show)
+
+tests/security/test_securite.py:157: AssertionError
+______________________ test_s12b_erreur_interne_generique ______________________
+
+client_sans_exceptions = <starlette.testclient.TestClient object at 0x10bbe18c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b864770>
+
+    def test_s12b_erreur_interne_generique(client_sans_exceptions, monkeypatch):
+        """V11 : une erreur interne renvoie un message générique, sans détail technique."""
+        from app.services import catalogue as service
+    
+        def panne(*args, **kwargs):
+            raise RuntimeError("détail interne secret: /etc/passwd")
+    
+        monkeypatch.setattr(service, "rechercher_livres", panne)
+        r = client_sans_exceptions.get("/api/livres")
+        assert r.status_code == 500
+>       assert "secret" not in r.text and "Traceback" not in r.text
+E       assert ('secret' not in 'Traceback (...etc/passwd\n'
+E         
+E         'secret' is contained here:
+E           l interne secret: /etc/passwd")
+E         ?           ++++++
+E           RuntimeError: détail interne secret: /etc/passwd)
+
+tests/security/test_securite.py:171: AssertionError
+____________________ test_s13_echec_de_connexion_journalise ____________________
+
+client = <starlette.testclient.TestClient object at 0x10bbe1040>
+comptes = {'admin': <app.models.Utilisateur object at 0x10bb76210>, 'biblio': <app.models.Utilisateur object at 0x10b9d2210>, 'adherent': <app.models.Utilisateur object at 0x10b9d3f70>, 'adherent2': <app.models.Utilisateur object at 0x10b9d2d50>}
+db = <sqlalchemy.orm.session.Session object at 0x10b921220>
+
+    def test_s13_echec_de_connexion_journalise(client, comptes, db):
+        """V13 : les tentatives de connexion échouées sont tracées dans le journal d'audit."""
+        client.post("/api/auth/connexion", json={"email": COMPTES["adherent"][0], "mot_de_passe": "mauvais"})
+        db.expire_all()
+        actions = [e.action for e in db.query(JournalAudit).all()]
+>       assert "CONNEXION_ECHEC" in actions
+E       AssertionError: assert 'CONNEXION_ECHEC' in []
+
+tests/security/test_securite.py:182: AssertionError
+_______________________ test_s14_appel_externe_securise ________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b73d480>
+
+    def test_s14_appel_externe_securise(monkeypatch):
+        """V14 : appel au service tiers avec vérification TLS et délai maximum."""
+        from app.integrations import openlibrary
+    
+        appels = {}
+    
+        class Reponse:
+            status_code = 200
+    
+            def json(self):
+                return {"title": "L'Étranger"}
+    
+            def raise_for_status(self):
+                return None
+    
+        def faux_get(url, **kwargs):
+            appels.update(kwargs)
+            return Reponse()
+    
+        monkeypatch.setattr(openlibrary.requests, "get", faux_get)
+        openlibrary.chercher_par_isbn("9782070360024")
+>       assert appels.get("verify", True) is not False
+E       AssertionError: assert False is not False
+E        +  where False = <built-in method get of dict object at 0x10befc180>('verify', True)
+E        +    where <built-in method get of dict object at 0x10befc180> = {'verify': False}.get
+
+tests/security/test_securite.py:209: AssertionError
+- Generated html report: file:///Users/houssem.bensiksalem/Downloads/test%20folder/projet%20Qualit%C3%A9%20logicielle%20et%20automatisation%20des%20tests/reports/avant/securite/tests_securite.html -
+=========================== short test summary info ============================
+FAILED tests/security/test_securite.py::test_s01_injection_sql_union_ne_fuit_pas_les_comptes
+FAILED tests/security/test_securite.py::test_s01b_injection_sql_tautologie - ...
+FAILED tests/security/test_securite.py::test_s02_xss_reflechi_echappe - asser...
+FAILED tests/security/test_securite.py::test_s03_idor_pret_d_un_autre_adherent
+FAILED tests/security/test_securite.py::test_s04_suppression_livre_reservee_au_personnel
+FAILED tests/security/test_securite.py::test_s05_affectation_de_masse_role - ...
+FAILED tests/security/test_securite.py::test_s06_hachage_mots_de_passe_robuste
+FAILED tests/security/test_securite.py::test_s07_secret_jwt_non_devinable - A...
+FAILED tests/security/test_securite.py::test_s07b_mot_de_passe_admin_par_defaut_inutilisable
+FAILED tests/security/test_securite.py::test_s07c_duree_de_vie_du_jeton_limitee
+FAILED tests/security/test_securite.py::test_s08_blocage_apres_echecs_repetes
+FAILED tests/security/test_securite.py::test_s09_politique_mot_de_passe - Ass...
+FAILED tests/security/test_securite.py::test_s10_entetes_de_securite[/catalogue]
+FAILED tests/security/test_securite.py::test_s10_entetes_de_securite[/api/livres]
+FAILED tests/security/test_securite.py::test_s10_entetes_de_securite[/connexion]
+FAILED tests/security/test_securite.py::test_s11_cookie_de_session_protege - ...
+FAILED tests/security/test_securite.py::test_s12_pas_de_trace_technique - ass...
+FAILED tests/security/test_securite.py::test_s12b_erreur_interne_generique - ...
+FAILED tests/security/test_securite.py::test_s13_echec_de_connexion_journalise
+FAILED tests/security/test_securite.py::test_s14_appel_externe_securise - Ass...
+20 failed in 1.26s

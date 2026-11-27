@@ -1,0 +1,280 @@
+Total of 51 URLs
+PASS: Directory Browsing [0]
+PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
+PASS: Swagger UI Secret & Vulnerability Detector [100043]
+PASS: In Page Banner Information Leak [10009]
+PASS: Cookie No HttpOnly Flag [10010]
+PASS: Cookie Without Secure Flag [10011]
+PASS: Re-examine Cache-control Directives [10015]
+PASS: Cross-Domain JavaScript Source File Inclusion [10017]
+PASS: Content-Type Header Missing [10019]
+PASS: Information Disclosure - Debug Error Messages [10023]
+PASS: Information Disclosure - Sensitive Information in URL [10024]
+PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
+PASS: HTTP Parameter Override [10026]
+PASS: Information Disclosure - Suspicious Comments [10027]
+PASS: Off-site Redirect [10028]
+PASS: Cookie Poisoning [10029]
+PASS: User Controllable Charset [10030]
+PASS: User Controllable HTML Element Attribute (Potential XSS) [10031]
+PASS: Viewstate [10032]
+PASS: Directory Browsing [10033]
+PASS: Heartbleed OpenSSL Vulnerability (Indicative) [10034]
+PASS: Strict-Transport-Security Header [10035]
+PASS: HTTP Server Response Header [10036]
+PASS: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037]
+PASS: X-Backend-Server Header Information Leak [10039]
+PASS: Secure Pages Include Mixed Content [10040]
+PASS: HTTP to HTTPS Insecure Transition in Form Post [10041]
+PASS: HTTPS to HTTP Insecure Transition in Form Post [10042]
+PASS: User Controllable JavaScript Event (XSS) [10043]
+PASS: Big Redirect Detected (Potential Sensitive Information Leak) [10044]
+PASS: Source Code Disclosure - /WEB-INF Folder [10045]
+PASS: HTTPS Content Available via HTTP [10047]
+PASS: Remote Code Execution - Shell Shock [10048]
+PASS: Content Cacheability [10049]
+PASS: Retrieved from Cache [10050]
+PASS: Relative Path Confusion [10051]
+PASS: X-ChromeLogger-Data (XCOLD) Header Information Leak [10052]
+PASS: Cookie without SameSite Attribute [10054]
+PASS: CSP [10055]
+PASS: X-Debug-Token Information Leak [10056]
+PASS: Username Hash Found [10057]
+PASS: GET for POST [10058]
+PASS: X-AspNet-Version Response Header [10061]
+PASS: PII Disclosure [10062]
+PASS: Backup File Disclosure [10095]
+PASS: Timestamp Disclosure [10096]
+PASS: Hash Disclosure [10097]
+PASS: Cross-Domain Misconfiguration [10098]
+PASS: Source Code Disclosure [10099]
+PASS: User Agent Fuzzer [10104]
+PASS: Weak Authentication Method [10105]
+PASS: HTTP Only Site [10106]
+PASS: Httpoxy - Proxy Header Misuse [10107]
+PASS: Reverse Tabnabbing [10108]
+PASS: Modern Web Application [10109]
+PASS: Dangerous JS Functions [10110]
+PASS: Authentication Request Identified [10111]
+PASS: Session Management Response Identified [10112]
+PASS: Verification Request Identified [10113]
+PASS: Script Served From Malicious Domain (polyfill) [10115]
+PASS: ZAP is Out of Date [10116]
+PASS: Private IP Disclosure [2]
+PASS: HTTP Parameter Pollution [20014]
+PASS: Heartbleed OpenSSL Vulnerability [20015]
+PASS: Cross-Domain Misconfiguration [20016]
+PASS: Source Code Disclosure - CVE-2012-1823 [20017]
+PASS: Remote Code Execution - CVE-2012-1823 [20018]
+PASS: External Redirect [20019]
+PASS: Server Side Technology Version with Known Vulnerabilities [20020]
+PASS: Session ID in URL Rewrite [3]
+PASS: Buffer Overflow [30001]
+PASS: Format String Error [30002]
+PASS: CRLF Injection [40003]
+PASS: Parameter Tampering [40008]
+PASS: Server Side Include [40009]
+PASS: Session Fixation [40013]
+PASS: Cross Site Scripting (Persistent) [40014]
+PASS: Cross Site Scripting (Persistent) - Prime [40016]
+PASS: Cross Site Scripting (Persistent) - Spider [40017]
+PASS: SQL Injection - MySQL (Time Based) [40019]
+PASS: SQL Injection - Hypersonic SQL (Time Based) [40020]
+PASS: SQL Injection - Oracle (Time Based) [40021]
+PASS: SQL Injection - PostgreSQL (Time Based) [40022]
+PASS: Possible Username Enumeration [40023]
+PASS: Proxy Disclosure [40025]
+PASS: SQL Injection - MsSQL (Time Based) [40027]
+PASS: ELMAH Information Leak [40028]
+PASS: Trace.axd Information Leak [40029]
+PASS: Out of Band XSS [40031]
+PASS: .htaccess Information Leak [40032]
+PASS: NoSQL Injection - MongoDB [40033]
+PASS: .env Information Leak [40034]
+PASS: Hidden File Finder [40035]
+PASS: Bypassing 403 [40038]
+PASS: CORS Header [40040]
+PASS: Spring Actuator Information Leak [40042]
+PASS: Log4Shell [40043]
+PASS: Exponential Entity Expansion (Billion Laughs Attack) [40044]
+PASS: Spring4Shell [40045]
+PASS: Server Side Request Forgery [40046]
+PASS: Text4shell (CVE-2022-42889) [40047]
+PASS: Remote Code Execution (React2Shell) [40048]
+PASS: Source Code Disclosure - Git [41]
+PASS: Source Code Disclosure - SVN [42]
+PASS: Script Active Scan Rules [50000]
+PASS: Script Passive Scan Rules [50001]
+PASS: Remote File Inclusion [7]
+PASS: Insecure JSF ViewState [90001]
+PASS: Java Serialization Object [90002]
+PASS: Sub Resource Integrity Attribute Missing [90003]
+PASS: Charset Mismatch [90011]
+PASS: XSLT Injection [90017]
+PASS: Server Side Code Injection [90019]
+PASS: Remote OS Command Injection [90020]
+PASS: XPath Injection [90021]
+PASS: Application Error Disclosure [90022]
+PASS: XML External Entity Attack [90023]
+PASS: Generic Padding Oracle [90024]
+PASS: Expression Language Injection [90025]
+PASS: SOAP Action Spoofing [90026]
+PASS: Cookie Slack Detector [90027]
+PASS: Insecure HTTP Method [90028]
+PASS: SOAP XML Injection [90029]
+PASS: WSDL File Detection [90030]
+PASS: Loosely Scoped Cookie [90033]
+PASS: Cloud Metadata Potentially Exposed [90034]
+PASS: Server Side Template Injection [90035]
+PASS: Server Side Template Injection (Blind) [90036]
+PASS: Remote OS Command Injection (Time Based) [90037]
+PASS: NoSQL Injection - MongoDB (Time Based) [90039]
+WARN-NEW: Missing Anti-clickjacking Header [10020] x 13 
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/livres/12 (200 OK)
+	http://host.docker.internal:8010/livres/32 (200 OK)
+	http://host.docker.internal:8010/livres/26 (200 OK)
+	http://host.docker.internal:8010/connexion (200 OK)
+WARN-NEW: X-Content-Type-Options Header Missing [10021] x 12 
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/livres/12 (200 OK)
+	http://host.docker.internal:8010/livres/32 (200 OK)
+	http://host.docker.internal:8010/connexion (200 OK)
+	http://host.docker.internal:8010/livres/35 (200 OK)
+WARN-NEW: Content Security Policy (CSP) Header Not Set [10038] x 11 
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/livres/12 (200 OK)
+	http://host.docker.internal:8010/livres/32 (200 OK)
+	http://host.docker.internal:8010/connexion (200 OK)
+	http://host.docker.internal:8010/livres/35 (200 OK)
+WARN-NEW: Permissions Policy Header Not Set [10063] x 13 
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/livres/12 (200 OK)
+	http://host.docker.internal:8010/livres/32 (200 OK)
+	http://host.docker.internal:8010/connexion (200 OK)
+	http://host.docker.internal:8010/livres/35 (200 OK)
+WARN-NEW: Absence of Anti-CSRF Tokens [10202] x 2 
+	http://host.docker.internal:8010/connexion (200 OK)
+	http://host.docker.internal:8010/connexion (401 Unauthorized)
+WARN-NEW: Anti-CSRF Tokens Check [20012] x 1 
+	http://host.docker.internal:8010/connexion (401 Unauthorized)
+WARN-NEW: Integer Overflow Error [30003] x 1 
+	http://host.docker.internal:8010/catalogue?categorie_id&page=1&q (500 Internal Server Error)
+WARN-NEW: Cross Site Scripting (Reflected) [40012] x 2 
+	http://host.docker.internal:8010/catalogue?categorie_id=12&q=%3C%2Fp%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cp%3E (200 OK)
+	http://host.docker.internal:8010/catalogue?categorie_id=&page=1&q=%3C%2Fp%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cp%3E (200 OK)
+WARN-NEW: SQL Injection [40018] x 2 
+	http://host.docker.internal:8010/catalogue?categorie_id=12&q=%27 (500 Internal Server Error)
+	http://host.docker.internal:8010/catalogue?categorie_id=&page=1&q=%27 (500 Internal Server Error)
+WARN-NEW: Cross Site Scripting (DOM Based) [40026] x 5 
+	http://host.docker.internal:8010/?name=abc#<img src="random.gif" onerror=alert(5397)> (303 See Other)
+	http://host.docker.internal:8010/catalogue?name=abc#<img src="random.gif" onerror=alert(5397)> (200 OK)
+	http://host.docker.internal:8010?name=abc#<img src="random.gif" onerror=alert(5397)> (303 See Other)
+	http://host.docker.internal:8010/catalogue?categorie_id&page=1&q?name=abc#<img src="random.gif" onerror=alert(5397)> (200 OK)
+	http://host.docker.internal:8010/catalogue?categorie_id=12&q?name=abc#<img src="random.gif" onerror=alert(5397)> (200 OK)
+WARN-NEW: Source Code Disclosure - File Inclusion [43] x 2 
+	http://host.docker.internal:8010/catalogue?categorie_id=12&q (200 OK)
+	http://host.docker.internal:8010/catalogue?categorie_id&page=1&q (200 OK)
+WARN-NEW: Path Traversal [6] x 2 
+	http://host.docker.internal:8010/catalogue?categorie_id=catalogue&q= (200 OK)
+	http://host.docker.internal:8010/catalogue?categorie_id=catalogue&page=1&q= (200 OK)
+WARN-NEW: Cross-Origin-Resource-Policy Header Missing or Invalid [90004] x 12 
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/catalogue (200 OK)
+	http://host.docker.internal:8010/livres/12 (200 OK)
+	http://host.docker.internal:8010/livres/12 (200 OK)
+FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 13	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 130
+
+Unable to find image 'ghcr.io/zaproxy/zaproxy:stable' locally
+stable: Pulling from zaproxy/zaproxy
+3c5439d0ae62: Pulling fs layer
+cd5f7553f81c: Pulling fs layer
+1b1d49a38a01: Pulling fs layer
+beff637b166d: Pulling fs layer
+68fc7dda2d84: Pulling fs layer
+d76c7e4d4eed: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0a41632055c2: Pulling fs layer
+6173fb42a391: Pulling fs layer
+dee331ead96d: Pulling fs layer
+41737c9a08d0: Pulling fs layer
+af3152b6af93: Pulling fs layer
+41b28138a536: Pulling fs layer
+f63a8bdddb02: Pulling fs layer
+5ea75c5c7143: Pulling fs layer
+e5ca1437e0c7: Pulling fs layer
+7829b3d60f05: Pulling fs layer
+39623f43dfaa: Pulling fs layer
+f26fc71eb93e: Pulling fs layer
+c212a4ce8543: Pulling fs layer
+d76c7e4d4eed: Waiting
+4f4fb700ef54: Waiting
+0a41632055c2: Waiting
+6173fb42a391: Waiting
+dee331ead96d: Waiting
+41737c9a08d0: Waiting
+af3152b6af93: Waiting
+beff637b166d: Waiting
+68fc7dda2d84: Waiting
+f63a8bdddb02: Waiting
+5ea75c5c7143: Waiting
+7829b3d60f05: Waiting
+f26fc71eb93e: Waiting
+c212a4ce8543: Waiting
+41b28138a536: Waiting
+39623f43dfaa: Waiting
+e5ca1437e0c7: Waiting
+3c5439d0ae62: Verifying Checksum
+3c5439d0ae62: Download complete
+beff637b166d: Download complete
+68fc7dda2d84: Download complete
+d76c7e4d4eed: Verifying Checksum
+d76c7e4d4eed: Download complete
+4f4fb700ef54: Download complete
+0a41632055c2: Verifying Checksum
+0a41632055c2: Download complete
+1b1d49a38a01: Verifying Checksum
+1b1d49a38a01: Download complete
+3c5439d0ae62: Pull complete
+dee331ead96d: Download complete
+41737c9a08d0: Verifying Checksum
+41737c9a08d0: Download complete
+af3152b6af93: Verifying Checksum
+af3152b6af93: Download complete
+41b28138a536: Verifying Checksum
+41b28138a536: Download complete
+f63a8bdddb02: Verifying Checksum
+f63a8bdddb02: Download complete
+5ea75c5c7143: Download complete
+e5ca1437e0c7: Verifying Checksum
+e5ca1437e0c7: Download complete
+7829b3d60f05: Verifying Checksum
+7829b3d60f05: Download complete
+39623f43dfaa: Download complete
+f26fc71eb93e: Download complete
+c212a4ce8543: Download complete
+6173fb42a391: Verifying Checksum
+6173fb42a391: Download complete
+cd5f7553f81c: Download complete
+cd5f7553f81c: Pull complete
+1b1d49a38a01: Pull complete
+beff637b166d: Pull complete
+68fc7dda2d84: Pull complete
+d76c7e4d4eed: Pull complete
+4f4fb700ef54: Pull complete
+0a41632055c2: Pull complete
+6173fb42a391: Pull complete
+dee331ead96d: Pull complete
+41737c9a08d0: Pull complete
+af3152b6af93: Pull complete
+41b28138a536: Pull complete
+f63a8bdddb02: Pull complete
+5ea75c5c7143: Pull complete
+e5ca1437e0c7: Pull complete
+7829b3d60f05: Pull complete
+39623f43dfaa: Pull complete
+f26fc71eb93e: Pull complete
+c212a4ce8543: Pull complete
+Digest: sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+Status: Downloaded newer image for ghcr.io/zaproxy/zaproxy:stable

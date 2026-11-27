@@ -1,0 +1,145 @@
+$ npx -y -p newman@6 newman run tests/api/bibliotech.postman_collection.json --env-var baseUrl=http://127.0.0.1:8100 -r cli,json --reporter-json-export /Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/reports/portabilite/p1_newman.json --color off
+# code retour 0, durée 10 s
+
+newman
+
+BiblioTech - tests de contrat API
+
+→ A01 Santé du service
+  GET http://127.0.0.1:8100/sante [200 OK, 628B, 24ms]
+  ✓  200 OK
+  ✓  statut ok
+  ✓  temps < 500 ms
+
+→ A02 Connexion bibliothécaire
+  POST http://127.0.0.1:8100/api/auth/connexion [200 OK, 852B, 286ms]
+  ✓  200 OK
+  ✓  jeton bearer + rôle
+
+→ A03 Connexion avec mauvais mot de passe
+  POST http://127.0.0.1:8100/api/auth/connexion [401 Unauthorized, 658B, 279ms]
+  ✓  401 Unauthorized
+  ✓  pas de jeton
+
+→ A04 Connexion adhérent
+  POST http://127.0.0.1:8100/api/auth/connexion [200 OK, 840B, 293ms]
+  ✓  200 OK
+
+→ A05 Recherche paginée (contrat)
+  GET http://127.0.0.1:8100/api/livres?q=mer&page=1&taille=5 [200 OK, 1.76kB, 23ms]
+  ✓  200 OK
+  ✓  structure de page
+  ✓  structure livre
+  ✓  Content-Type JSON
+
+→ A06 Paramètre invalide -> 422
+  GET http://127.0.0.1:8100/api/livres?taille=1000 [422 Unprocessable Content, 779B, 5ms]
+  ✓  422
+
+→ A07 Création livre sans authentification -> 401
+  POST http://127.0.0.1:8100/api/livres [401 Unauthorized, 686B, 6ms]
+  ✓  401
+
+→ A08 Création livre par un adhérent -> 403
+  POST http://127.0.0.1:8100/api/livres [403 Forbidden, 661B, 8ms]
+  ✓  403
+
+→ A09 Création livre (bibliothécaire) -> 201
+  POST http://127.0.0.1:8100/api/livres [201 Created, 833B, 20ms]
+  ✓  201 Created
+  ✓  ISBN enregistré
+
+→ A10 ISBN en double -> 409 RM6
+  POST http://127.0.0.1:8100/api/livres [409 Conflict, 683B, 12ms]
+  ✓  409 Conflict
+  ✓  règle RM6
+
+→ A11 ISBN invalide -> 409 RM6
+  POST http://127.0.0.1:8100/api/livres [409 Conflict, 701B, 8ms]
+  ✓  409 RM6
+
+→ A12 Ajout d'un exemplaire
+  POST http://127.0.0.1:8100/api/exemplaires [201 Created, 705B, 19ms]
+  ✓  201
+  ✓  statut DISPONIBLE
+
+→ A13 Demande de prêt (adhérent)
+  POST http://127.0.0.1:8100/api/prets [201 Created, 807B, 27ms]
+  ✓  201
+  ✓  statut DEMANDE
+
+→ A14 Validation du prêt (bibliothécaire)
+  POST http://127.0.0.1:8100/api/prets/301/valider [200 OK, 819B, 19ms]
+  ✓  200
+  ✓  EN_COURS, échéance +14 j
+
+→ A15 Retour du prêt
+  POST http://127.0.0.1:8100/api/prets/301/retour [200 OK, 824B, 14ms]
+  ✓  RENDU
+
+→ A16 Second retour -> 409 RM8
+  POST http://127.0.0.1:8100/api/prets/301/retour [409 Conflict, 684B, 8ms]
+  ✓  409 RM8
+
+→ A17 Tableau de bord (contrat)
+  GET http://127.0.0.1:8100/api/tableau-de-bord [200 OK, 1.19kB, 85ms]
+  ✓  200
+  ✓  indicateurs présents
+  ✓  taux entre 0 et 100
+
+→ A18 Tableau de bord interdit à l'adhérent -> 403
+  GET http://127.0.0.1:8100/api/tableau-de-bord [403 Forbidden, 661B, 10ms]
+  ✓  403
+
+→ A19 Suppression d'un livre avec historique de prêts -> 409 (DR4)
+  DELETE http://127.0.0.1:8100/api/livres/10001 [409 Conflict, 774B, 18ms]
+  ✓  409 Conflict (et non 500)
+  ✓  règle INTEGRITE
+
+→ A20 Le livre et son historique sont conservés
+  GET http://127.0.0.1:8100/api/livres/10001 [200 OK, 828B, 9ms]
+  ✓  200
+
+→ A21 Création d'un livre sans prêt
+  POST http://127.0.0.1:8100/api/livres [201 Created, 780B, 12ms]
+  ✓  201
+
+→ A22 Suppression d'un livre sans historique -> 204
+  DELETE http://127.0.0.1:8100/api/livres/10002 [204 No Content, 569B, 16ms]
+  ✓  204 No Content
+
+→ A23 Livre supprimé -> 404
+  GET http://127.0.0.1:8100/api/livres/10002 [404 Not Found, 656B, 7ms]
+  ✓  404
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                23 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                23 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                38 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1543ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.18kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 5ms, max: 293ms, s.d.: 91ms] │
+└────────────────────────────────────────────────────────────────┘
+
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+(node:55567) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

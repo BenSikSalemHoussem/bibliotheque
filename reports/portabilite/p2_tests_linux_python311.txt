@@ -1,0 +1,29 @@
+$ /Applications/Docker.app/Contents/Resources/bin/docker run --rm -v /Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests:/src:ro -v /Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/reports/portabilite:/sortie python:3.11-slim sh -c cp -r /src /w && cd /w && python --version && pip install -q -r requirements.txt -r requirements-dev.txt && python -m pytest tests --ignore=tests/e2e -q -p no:cacheprovider --junitxml=/sortie/p2_junit.xml
+# code retour 0, durée 67 s
+
+Python 3.11.18
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+...............................                                          [100%]
+175 passed in 14.83s
+
+Unable to find image 'python:3.11-slim' locally
+3.11-slim: Pulling from library/python
+40748add9f4f: Already exists
+ac4f3e55c849: Pulling fs layer
+03bf319e97a9: Pulling fs layer
+7cb68d39cd28: Pulling fs layer
+7cb68d39cd28: Download complete
+03bf319e97a9: Verifying Checksum
+03bf319e97a9: Download complete
+ac4f3e55c849: Verifying Checksum
+ac4f3e55c849: Download complete
+ac4f3e55c849: Pull complete
+03bf319e97a9: Pull complete
+7cb68d39cd28: Pull complete
+Digest: sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+Status: Downloaded newer image for python:3.11-slim
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip

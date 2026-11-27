@@ -1,0 +1,144 @@
+newman
+
+BiblioTech - tests de contrat API
+
+→ A01 Santé du service
+  GET http://127.0.0.1:8000/sante [200 OK, 140B, 24ms]
+  ✓  200 OK
+  ✓  statut ok
+  ✓  temps < 500 ms
+
+→ A02 Connexion bibliothécaire
+  POST http://127.0.0.1:8000/api/auth/connexion [200 OK, 342B, 19ms]
+  ✓  200 OK
+  ✓  jeton bearer + rôle
+
+→ A03 Connexion avec mauvais mot de passe
+  POST http://127.0.0.1:8000/api/auth/connexion [401 Unauthorized, 170B, 4ms]
+  ✓  401 Unauthorized
+  ✓  pas de jeton
+
+→ A04 Connexion adhérent
+  POST http://127.0.0.1:8000/api/auth/connexion [200 OK, 329B, 6ms]
+  ✓  200 OK
+
+→ A05 Recherche paginée (contrat)
+  GET http://127.0.0.1:8000/api/livres?q=mer&page=1&taille=5 [200 OK, 1.27kB, 34ms]
+  ✓  200 OK
+  ✓  structure de page
+  ✓  structure livre
+  ✓  Content-Type JSON
+
+→ A06 Paramètre invalide -> 422
+  GET http://127.0.0.1:8000/api/livres?taille=1000 [422 Unprocessable Content, 291B, 2ms]
+  ✓  422
+
+→ A07 Création livre sans authentification -> 401
+  POST http://127.0.0.1:8000/api/livres [401 Unauthorized, 198B, 3ms]
+  ✓  401
+
+→ A08 Création livre par un adhérent -> 403
+  POST http://127.0.0.1:8000/api/livres [403 Forbidden, 173B, 4ms]
+  ✓  403
+
+→ A09 Création livre (bibliothécaire) -> 201
+  POST http://127.0.0.1:8000/api/livres [201 Created, 345B, 14ms]
+  ✓  201 Created
+  ✓  ISBN enregistré
+
+→ A10 ISBN en double -> 409 RM6
+  POST http://127.0.0.1:8000/api/livres [409 Conflict, 195B, 4ms]
+  ✓  409 Conflict
+  ✓  règle RM6
+
+→ A11 ISBN invalide -> 409 RM6
+  POST http://127.0.0.1:8000/api/livres [409 Conflict, 213B, 4ms]
+  ✓  409 RM6
+
+→ A12 Ajout d'un exemplaire
+  POST http://127.0.0.1:8000/api/exemplaires [201 Created, 217B, 9ms]
+  ✓  201
+  ✓  statut DISPONIBLE
+
+→ A13 Demande de prêt (adhérent)
+  POST http://127.0.0.1:8000/api/prets [201 Created, 319B, 13ms]
+  ✓  201
+  ✓  statut DEMANDE
+
+→ A14 Validation du prêt (bibliothécaire)
+  POST http://127.0.0.1:8000/api/prets/301/valider [200 OK, 331B, 10ms]
+  ✓  200
+  ✓  EN_COURS, échéance +14 j
+
+→ A15 Retour du prêt
+  POST http://127.0.0.1:8000/api/prets/301/retour [200 OK, 336B, 9ms]
+  ✓  RENDU
+
+→ A16 Second retour -> 409 RM8
+  POST http://127.0.0.1:8000/api/prets/301/retour [409 Conflict, 196B, 4ms]
+  ✓  409 RM8
+
+→ A17 Tableau de bord (contrat)
+  GET http://127.0.0.1:8000/api/tableau-de-bord [200 OK, 700B, 15ms]
+  ✓  200
+  ✓  indicateurs présents
+  ✓  taux entre 0 et 100
+
+→ A18 Tableau de bord interdit à l'adhérent -> 403
+  GET http://127.0.0.1:8000/api/tableau-de-bord [403 Forbidden, 173B, 4ms]
+  ✓  403
+
+→ A19 Suppression du livre de test
+  DELETE http://127.0.0.1:8000/api/livres/10001 [500 Internal Server Error, 15.4kB, 22ms]
+  1. 204 No Content
+
+→ A20 Livre supprimé -> 404
+  GET http://127.0.0.1:8000/api/livres/10001 [200 OK, 340B, 5ms]
+  2. 404
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               20 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               20 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               34 │               2 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 501ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 19.02kB (approx)                        │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 2ms, max: 34ms, s.d.: 8ms] │
+└──────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                [39m
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 1.  AssertionError  204 No Content                                        
+                     expected response to have status code 204 but got 500 
+                     at assertion:0 in test-script                         
+                     inside "A19 Suppression du livre de test"             
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 2.  AssertionError  404                                                   
+                     expected response to have status code 404 but got 200 
+                     at assertion:0 in test-script                         
+                     inside "A20 Livre supprimé -> 404"                    
+
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+(node:42311) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

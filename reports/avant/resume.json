@@ -1,0 +1,209 @@
+{
+  "resultats": {
+    "tests": {
+      "code": 0,
+      "tests": 133,
+      "echecs": 0,
+      "erreurs": 0,
+      "ignores": 0,
+      "reussis": 133,
+      "couverture_lignes": 91.5,
+      "couverture_branches": 76.9,
+      "duree_s": 10.8
+    },
+    "securite": {
+      "code": 1,
+      "tests": 20,
+      "echecs": 20,
+      "erreurs": 0,
+      "ignores": 0,
+      "reussis": 0,
+      "duree_s": 2.8
+    },
+    "fiabilite": {
+      "code": 1,
+      "tests": 10,
+      "echecs": 4,
+      "erreurs": 0,
+      "ignores": 0,
+      "reussis": 6,
+      "duree_s": 2.5
+    },
+    "sast": {
+      "alertes": 8,
+      "HIGH": 2,
+      "MEDIUM": 3,
+      "LOW": 3,
+      "regles": [
+        "B105",
+        "B110",
+        "B113",
+        "B324",
+        "B501",
+        "B608"
+      ],
+      "lignes_analysees": 1778,
+      "duree_s": 2.0
+    },
+    "sca": {
+      "dependances": 33,
+      "vulnerabilites": 37,
+      "paquets_vulnerables": [
+        "jinja2==3.1.2",
+        "pyjwt==1.7.1",
+        "urllib3==1.26.20"
+      ],
+      "duree_s": 20.0
+    },
+    "qualite": {
+      "code_ruff": 1,
+      "alertes_ruff": 35,
+      "complexite_moyenne": 1.88,
+      "complexite_max": 9,
+      "fonctions_complexite_sup_10": [],
+      "duree_s": 1.4
+    },
+    "zap": {
+      "statut": "EXÉCUTÉ",
+      "alertes": 20,
+      "High": 5,
+      "Medium": 5,
+      "Low": 5,
+      "Informational": 5,
+      "liste": [
+        "[High] Cross Site Scripting (DOM Based)",
+        "[High] Cross Site Scripting (Reflected)",
+        "[High] Path Traversal",
+        "[High] SQL Injection",
+        "[High] Source Code Disclosure - File Inclusion",
+        "[Informational] Authentication Request Identified",
+        "[Informational] Non-Storable Content",
+        "[Informational] Storable and Cacheable Content",
+        "[Informational] User Agent Fuzzer",
+        "[Informational] User Controllable HTML Element Attribute (Potential XSS)",
+        "[Low] Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "[Low] Cross-Origin-Opener-Policy Header Missing or Invalid",
+        "[Low] Cross-Origin-Resource-Policy Header Missing or Invalid",
+        "[Low] Permissions Policy Header Not Set",
+        "[Low] X-Content-Type-Options Header Missing",
+        "[Medium] Absence of Anti-CSRF Tokens",
+        "[Medium] Anti-CSRF Tokens Check",
+        "[Medium] Content Security Policy (CSP) Header Not Set",
+        "[Medium] Integer Overflow Error",
+        "[Medium] Missing Anti-clickjacking Header"
+      ],
+      "duree_s": 471.0
+    },
+    "dast": {
+      "conformes": 0,
+      "total": 12,
+      "non_conformes": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "duree_s": 0.8
+    },
+    "api": {
+      "requetes": 20,
+      "assertions": 34,
+      "assertions_echouees": 2,
+      "duree_s": 10.9
+    },
+    "e2e": {
+      "code": 0,
+      "tests": 30,
+      "echecs": 0,
+      "erreurs": 0,
+      "ignores": 8,
+      "reussis": 22,
+      "duree_s": 53.5
+    },
+    "perf": {
+      "utilisateurs": 20,
+      "duree_s": 64.4,
+      "requetes": 1015,
+      "debit_req_s": 17.7,
+      "echecs": 0,
+      "p95_global_ms": 180.0,
+      "p95_max_consultation_ms": 240.0,
+      "requetes_consultation": 995,
+      "exigence_p95_500ms": true,
+      "par_route": {
+        "GET /api/livres/{id}": {
+          "requetes": 140,
+          "echecs": 0,
+          "mediane_ms": 6.0,
+          "p95_ms": 14.0,
+          "moyenne_ms": 7.7
+        },
+        "GET /api/livres?categorie_id=": {
+          "requetes": 86,
+          "echecs": 0,
+          "mediane_ms": 69.0,
+          "p95_ms": 140.0,
+          "moyenne_ms": 81.4
+        },
+        "GET /api/livres?q=": {
+          "requetes": 388,
+          "echecs": 0,
+          "mediane_ms": 83.0,
+          "p95_ms": 230.0,
+          "moyenne_ms": 105.9
+        },
+        "GET /api/prets": {
+          "requetes": 84,
+          "echecs": 0,
+          "mediane_ms": 5.0,
+          "p95_ms": 23.0,
+          "moyenne_ms": 7.7
+        },
+        "GET /api/prets?statut=": {
+          "requetes": 26,
+          "echecs": 0,
+          "mediane_ms": 5.0,
+          "p95_ms": 10.0,
+          "moyenne_ms": 6.1
+        },
+        "GET /api/tableau-de-bord": {
+          "requetes": 47,
+          "echecs": 0,
+          "mediane_ms": 12.0,
+          "p95_ms": 28.0,
+          "moyenne_ms": 15.4
+        },
+        "GET /catalogue?q=": {
+          "requetes": 224,
+          "echecs": 0,
+          "mediane_ms": 84.0,
+          "p95_ms": 240.0,
+          "moyenne_ms": 114.0
+        },
+        "POST /api/auth/connexion": {
+          "requetes": 20,
+          "echecs": 0,
+          "mediane_ms": 21.0,
+          "p95_ms": 180.0,
+          "moyenne_ms": 43.0
+        }
+      }
+    }
+  },
+  "contexte": {
+    "phase": "avant",
+    "date": "2026-11-24T15:57:18",
+    "commit": "e580c2a",
+    "tag": "v1.0-vulnerable-1-ge580c2a",
+    "python": "3.13.1",
+    "systeme": "Darwin 24.6.0"
+  }
+}

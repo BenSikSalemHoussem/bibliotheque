@@ -1,0 +1,171 @@
+{
+  "resultats": {
+    "tests": {
+      "code": 0,
+      "tests": 140,
+      "echecs": 0,
+      "erreurs": 0,
+      "ignores": 0,
+      "reussis": 140,
+      "couverture_lignes": 90.4,
+      "couverture_branches": 75.8,
+      "duree_s": 12.0
+    },
+    "securite": {
+      "code": 0,
+      "tests": 23,
+      "echecs": 0,
+      "erreurs": 0,
+      "ignores": 0,
+      "reussis": 23,
+      "duree_s": 3.0
+    },
+    "fiabilite": {
+      "code": 0,
+      "tests": 12,
+      "echecs": 0,
+      "erreurs": 0,
+      "ignores": 0,
+      "reussis": 12,
+      "duree_s": 2.8
+    },
+    "sast": {
+      "alertes": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "regles": [],
+      "lignes_analysees": 2016,
+      "duree_s": 1.5
+    },
+    "sca": {
+      "dependances": 33,
+      "vulnerabilites": 0,
+      "paquets_vulnerables": [],
+      "duree_s": 22.0
+    },
+    "qualite": {
+      "code_ruff": 0,
+      "alertes_ruff": 0,
+      "complexite_moyenne": 2.0,
+      "complexite_max": 9,
+      "fonctions_complexite_sup_10": [],
+      "duree_s": 0.6
+    },
+    "zap": {
+      "statut": "EXÉCUTÉ",
+      "alertes": 6,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Informational": 6,
+      "liste": [
+        "[Informational] Authentication Request Identified",
+        "[Informational] Cookie Slack Detector",
+        "[Informational] Non-Storable Content",
+        "[Informational] Session Management Response Identified",
+        "[Informational] User Agent Fuzzer",
+        "[Informational] User Controllable HTML Element Attribute (Potential XSS)"
+      ],
+      "duree_s": 209.3
+    },
+    "dast": {
+      "conformes": 12,
+      "total": 12,
+      "non_conformes": [],
+      "duree_s": 2.5
+    },
+    "api": {
+      "requetes": 23,
+      "assertions": 38,
+      "assertions_echouees": 0,
+      "duree_s": 6.5
+    },
+    "e2e": {
+      "code": 0,
+      "tests": 30,
+      "echecs": 0,
+      "erreurs": 0,
+      "ignores": 8,
+      "reussis": 22,
+      "duree_s": 59.4
+    },
+    "perf": {
+      "utilisateurs": 20,
+      "duree_s": 60.7,
+      "requetes": 1116,
+      "debit_req_s": 18.8,
+      "echecs": 0,
+      "p95_global_ms": 61.0,
+      "p95_max_consultation_ms": 61.0,
+      "requetes_consultation": 1096,
+      "exigence_p95_500ms": true,
+      "par_route": {
+        "GET /api/livres/{id}": {
+          "requetes": 164,
+          "echecs": 0,
+          "mediane_ms": 5.0,
+          "p95_ms": 8.0,
+          "moyenne_ms": 5.5
+        },
+        "GET /api/livres?categorie_id=": {
+          "requetes": 82,
+          "echecs": 0,
+          "mediane_ms": 8.0,
+          "p95_ms": 12.0,
+          "moyenne_ms": 8.7
+        },
+        "GET /api/livres?q=": {
+          "requetes": 408,
+          "echecs": 0,
+          "mediane_ms": 16.0,
+          "p95_ms": 58.0,
+          "moyenne_ms": 22.0
+        },
+        "GET /api/prets": {
+          "requetes": 79,
+          "echecs": 0,
+          "mediane_ms": 5.0,
+          "p95_ms": 12.0,
+          "moyenne_ms": 6.1
+        },
+        "GET /api/prets?statut=": {
+          "requetes": 31,
+          "echecs": 0,
+          "mediane_ms": 5.0,
+          "p95_ms": 7.0,
+          "moyenne_ms": 5.2
+        },
+        "GET /api/tableau-de-bord": {
+          "requetes": 48,
+          "echecs": 0,
+          "mediane_ms": 11.0,
+          "p95_ms": 16.0,
+          "moyenne_ms": 12.8
+        },
+        "GET /catalogue?q=": {
+          "requetes": 284,
+          "echecs": 0,
+          "mediane_ms": 17.0,
+          "p95_ms": 61.0,
+          "moyenne_ms": 22.7
+        },
+        "POST /api/auth/connexion": {
+          "requetes": 20,
+          "echecs": 0,
+          "mediane_ms": 320.0,
+          "p95_ms": 370.0,
+          "moyenne_ms": 320.9
+        }
+      }
+    }
+  },
+  "contexte": {
+    "phase": "apres",
+    "date": "2026-11-24T16:23:15",
+    "commit": "c3141de",
+    "tag": "v2.0-securisee",
+    "python": "3.13.1",
+    "systeme": "Darwin 24.6.0"
+  }
+}
