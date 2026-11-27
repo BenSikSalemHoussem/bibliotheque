@@ -1,6 +1,6 @@
 # 5. Rapport de sécurité : avant / après
 
-Ce rapport suit la démarche des TP 3 (DAST) et 4 (SAST, SCA) sur l'application BiblioTech :
+Ce rapport présente l'analyse de sécurité (SAST, SCA et DAST) de l'application BiblioTech, selon la démarche suivante :
 1. Scan de la version vulnérable (v1.0).
 2. Analyse de chaque alerte (vrai problème ou faux positif).
 3. Correction.
@@ -52,7 +52,7 @@ Après la mise à jour : **« No known vulnerabilities found »**. Les 33 dépen
 
 *Remarque de mise en œuvre.* Locust exige urllib3 ≥ 2, ce qui est incompatible avec la version vulnérable figée en v1.0. Pour la campagne « avant », le générateur de charge a été lancé depuis un environnement séparé (variable `LOCUST`). L'application testée tournait bien avec ses propres dépendances v1.0.
 
-## 5.4 DAST manuel scripté (cahier de test, sur le modèle D01-D07 du TP 3)
+## 5.4 DAST manuel scripté (cahier de test D01-D12)
 
 Script `scripts/verifications_dast.py`. De vraies requêtes HTTP sont envoyées à l'application en marche (10 000 livres). D11 et D12 ont été ajoutés après l'analyse du scan ZAP de la v1.0.
 
@@ -73,7 +73,7 @@ Script `scripts/verifications_dast.py`. De vraies requêtes HTTP sont envoyées 
 
 **Avant : 0/12 conformes. Après : 12/12 conformes.** Détail : `reports/*/dast/verifications_dast.md`.
 
-## 5.5 DAST automatisé : OWASP ZAP (fiche d'analyse des alertes, annexe A du TP 3)
+## 5.5 DAST automatisé : OWASP ZAP (fiche d'analyse des alertes)
 
 Commande : `zap-full-scan.py` (spider, puis scan passif et actif), dans le conteneur `ghcr.io/zaproxy/zaproxy:stable`, sur une base de 40 livres (le spider parcourt toutes les pages).
 
