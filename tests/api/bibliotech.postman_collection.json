@@ -1,0 +1,695 @@
+{
+  "info": {
+    "name": "BiblioTech - tests de contrat API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tests API (Postman/Newman) : codes HTTP, structure des réponses, règles métier."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "isbn",
+      "value": ""
+    },
+    {
+      "key": "jetonBiblio",
+      "value": ""
+    },
+    {
+      "key": "jetonAdherent",
+      "value": ""
+    },
+    {
+      "key": "livreId",
+      "value": ""
+    },
+    {
+      "key": "exemplaireId",
+      "value": ""
+    },
+    {
+      "key": "pretId",
+      "value": ""
+    },
+    {
+      "key": "isbn2",
+      "value": ""
+    },
+    {
+      "key": "livre2Id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "A01 Santé du service",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/sante"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('statut ok', () => pm.expect(pm.response.json().statut).to.eql('ok'));",
+              "pm.test('temps < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A02 Connexion bibliothécaire",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/connexion",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"biblio@bibliotech.tn\", \"mot_de_passe\": \"Biblio#2026\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('jeton bearer + rôle', () => { pm.expect(j.token_type).to.eql('bearer'); pm.expect(j.role).to.eql('BIBLIOTHECAIRE'); });",
+              "pm.collectionVariables.set('jetonBiblio', j.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A03 Connexion avec mauvais mot de passe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/connexion",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"adherent2@bibliotech.tn\", \"mot_de_passe\": \"faux\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));",
+              "pm.test('pas de jeton', () => pm.expect(pm.response.json()).to.not.have.property('access_token'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A04 Connexion adhérent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/connexion",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"adherent20@bibliotech.tn\", \"mot_de_passe\": \"Adherent#2026\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('jetonAdherent', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A05 Recherche paginée (contrat)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/livres?q=mer&page=1&taille=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('structure de page', () => { pm.expect(j).to.have.all.keys('total','page','taille','resultats'); pm.expect(j.resultats.length).to.be.at.most(5); });",
+              "pm.test('structure livre', () => { const l = j.resultats[0]; pm.expect(l).to.include.keys('id','isbn','titre','categorie','auteurs','nb_disponibles'); pm.expect(l.isbn).to.match(/^97[89]\\d{10}$/); });",
+              "pm.test('Content-Type JSON', () => pm.response.to.have.header('content-type', 'application/json'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A06 Paramètre invalide -> 422",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/livres?taille=1000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A07 Création livre sans authentification -> 401",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isbn\": \"9782070360024\", \"titre\": \"X\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A08 Création livre par un adhérent -> 403",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonAdherent}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isbn\": \"9782070360024\", \"titre\": \"X\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A09 Création livre (bibliothécaire) -> 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isbn\": \"{{isbn}}\", \"titre\": \"Livre créé par Newman\", \"annee\": 2026, \"categorie_id\": 1, \"auteur_ids\": [1]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const j = pm.response.json();",
+              "pm.test('ISBN enregistré', () => pm.expect(j.isbn).to.eql(pm.collectionVariables.get('isbn')));",
+              "pm.collectionVariables.set('livreId', j.id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Génère un ISBN-13 valide et unique (RM6)",
+              "const base = '979' + String(Date.now()).slice(-9);",
+              "let t = 0; for (let i = 0; i < 12; i++) { t += Number(base[i]) * (i % 2 === 0 ? 1 : 3); }",
+              "pm.collectionVariables.set('isbn', base + String((10 - t % 10) % 10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A10 ISBN en double -> 409 RM6",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isbn\": \"{{isbn}}\", \"titre\": \"Doublon\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 Conflict', () => pm.response.to.have.status(409));",
+              "pm.test('règle RM6', () => pm.expect(pm.response.json().regle).to.eql('RM6'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A11 ISBN invalide -> 409 RM6",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isbn\": \"9782070360025\", \"titre\": \"Clé fausse\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 RM6', () => { pm.response.to.have.status(409); pm.expect(pm.response.json().regle).to.eql('RM6'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A12 Ajout d'un exemplaire",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/exemplaires",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livre_id\": \"{{livreId}}\", \"code_barre\": \"NEWMAN-{{isbn}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.test('statut DISPONIBLE', () => pm.expect(pm.response.json().statut).to.eql('DISPONIBLE'));",
+              "pm.collectionVariables.set('exemplaireId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A13 Demande de prêt (adhérent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonAdherent}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/prets",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"exemplaire_id\": \"{{exemplaireId}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.test('statut DEMANDE', () => pm.expect(pm.response.json().statut).to.eql('DEMANDE'));",
+              "pm.collectionVariables.set('pretId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A14 Validation du prêt (bibliothécaire)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/prets/{{pretId}}/valider"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('EN_COURS, échéance +14 j', () => { pm.expect(j.statut).to.eql('EN_COURS'); const d = (new Date(j.date_echeance) - new Date(j.date_debut)) / 86400000; pm.expect(d).to.eql(14); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A15 Retour du prêt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/prets/{{pretId}}/retour"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('RENDU', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().statut).to.eql('RENDU'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A16 Second retour -> 409 RM8",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/prets/{{pretId}}/retour"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 RM8', () => { pm.response.to.have.status(409); pm.expect(pm.response.json().regle).to.eql('RM8'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A17 Tableau de bord (contrat)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tableau-de-bord"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('indicateurs présents', () => pm.expect(j).to.include.keys('prets_par_statut','taux_occupation','top_livres','penalites_impayees'));",
+              "pm.test('taux entre 0 et 100', () => pm.expect(j.taux_occupation).to.be.within(0, 100));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A18 Tableau de bord interdit à l'adhérent -> 403",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonAdherent}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tableau-de-bord"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A19 Suppression d'un livre avec historique de prêts -> 409 (DR4)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres/{{livreId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 Conflict (et non 500)', () => pm.response.to.have.status(409));",
+              "pm.test('règle INTEGRITE', () => pm.expect(pm.response.json().regle).to.eql('INTEGRITE'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A20 Le livre et son historique sont conservés",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/livres/{{livreId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A21 Création d'un livre sans prêt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isbn\": \"{{isbn2}}\", \"titre\": \"Livre jetable Newman\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('livre2Id', pm.response.json().id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = '979' + String(Date.now() + 7).slice(-9);",
+              "let t = 0; for (let i = 0; i < 12; i++) { t += Number(base[i]) * (i % 2 === 0 ? 1 : 3); }",
+              "pm.collectionVariables.set('isbn2', base + String((10 - t % 10) % 10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A22 Suppression d'un livre sans historique -> 204",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jetonBiblio}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/livres/{{livre2Id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "A23 Livre supprimé -> 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/livres/{{livre2Id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
