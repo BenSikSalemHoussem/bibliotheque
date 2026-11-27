@@ -1,10 +1,10 @@
 # 5. Rapport de sécurité : avant / après
 
 Ce rapport suit la démarche des TP 3 (DAST) et 4 (SAST, SCA) sur l'application BiblioTech :
-1. Scan de la version `v1.0-vulnerable`.
+1. Scan de la version vulnérable (v1.0).
 2. Analyse de chaque alerte (vrai problème ou faux positif).
 3. Correction.
-4. Nouveau scan de la version `v2.0-securisee`.
+4. Nouveau scan de la version sécurisée (v2.0).
 
 Toutes les valeurs viennent des rapports générés par les outils dans `reports/avant/` et `reports/apres/`.
 
@@ -48,7 +48,7 @@ Commande : `pip-audit -r requirements.txt`. Rapports : `reports/*/sca/pip-audit.
 | urllib3 1.26.20 | 7 | CVE-2025-50181 (redirections), CVE-2025-66418, CVE-2025-66471 (décompression)… | 2.8.0 |
 | Jinja2 3.1.2 | 5 | CVE-2024-22195, CVE-2024-34064 (XSS par `xmlattr`), CVE-2024-56326, CVE-2025-27516 (sortie du bac à sable) | 3.1.6 |
 
-Après la mise à jour (commit `129b465`) : **« No known vulnerabilities found »**. Les 33 dépendances résolues ont été vérifiées.
+Après la mise à jour : **« No known vulnerabilities found »**. Les 33 dépendances résolues ont été vérifiées.
 
 *Remarque de mise en œuvre.* Locust exige urllib3 ≥ 2, ce qui est incompatible avec la version vulnérable figée en v1.0. Pour la campagne « avant », le générateur de charge a été lancé depuis un environnement séparé (variable `LOCUST`). L'application testée tournait bien avec ses propres dépendances v1.0.
 
