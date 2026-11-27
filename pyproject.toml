@@ -1,0 +1,44 @@
+[project]
+name = "bibliotech"
+version = "1.0.0"
+description = "Gestion de bibliothèque - projet Qualité logicielle et automatisation des tests (ISO/IEC 25010)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: tests unitaires (logique métier isolée)",
+    "integration: tests d'intégration API <-> base de données",
+    "securite: tests de sécurité (confirmation des failles V01..V16)",
+    "fiabilite: tests de fiabilité (atomicité, concurrence, pannes)",
+    "e2e: tests de bout en bout dans un vrai navigateur (Playwright)",
+    "externe: tests qui appellent le vrai service Open Library (réseau requis)",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:Using `httpx`"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C90", "S"]
+ignore = ["B008"]  # Depends() dans les arguments : idiome FastAPI
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311", "S603", "E501"]
+# Scripts d'outillage : sous-processus lancés avec des listes d'arguments fixes (pas de shell).
+"scripts/**" = ["S311", "S603", "S607"]
