@@ -1,0 +1,33 @@
+# Lancement : cp .env.exemple .env  (puis adapter)  &&  docker compose up --build -d
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bibliotech
+      POSTGRES_USER: bibliotech
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bibliotech}
+    volumes:
+      - donnees_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bibliotech -d bibliotech"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://bibliotech:${POSTGRES_PASSWORD:-bibliotech}@db:5432/bibliotech
+      SECRET_KEY: ${SECRET_KEY:?Définir SECRET_KEY dans le fichier .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Définir ADMIN_PASSWORD dans le fichier .env}
+      TOKEN_DURATION_MINUTES: ${TOKEN_DURATION_MINUTES:-60}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    restart: unless-stopped
+
+volumes:
+  donnees_pg:
