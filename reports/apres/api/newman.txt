@@ -1,0 +1,138 @@
+newman
+
+BiblioTech - tests de contrat API
+
+→ A01 Santé du service
+  GET http://127.0.0.1:8000/sante [200 OK, 628B, 28ms]
+  ✓  200 OK
+  ✓  statut ok
+  ✓  temps < 500 ms
+
+→ A02 Connexion bibliothécaire
+  POST http://127.0.0.1:8000/api/auth/connexion [200 OK, 852B, 268ms]
+  ✓  200 OK
+  ✓  jeton bearer + rôle
+
+→ A03 Connexion avec mauvais mot de passe
+  POST http://127.0.0.1:8000/api/auth/connexion [401 Unauthorized, 658B, 261ms]
+  ✓  401 Unauthorized
+  ✓  pas de jeton
+
+→ A04 Connexion adhérent
+  POST http://127.0.0.1:8000/api/auth/connexion [200 OK, 840B, 262ms]
+  ✓  200 OK
+
+→ A05 Recherche paginée (contrat)
+  GET http://127.0.0.1:8000/api/livres?q=mer&page=1&taille=5 [200 OK, 1.76kB, 15ms]
+  ✓  200 OK
+  ✓  structure de page
+  ✓  structure livre
+  ✓  Content-Type JSON
+
+→ A06 Paramètre invalide -> 422
+  GET http://127.0.0.1:8000/api/livres?taille=1000 [422 Unprocessable Content, 779B, 3ms]
+  ✓  422
+
+→ A07 Création livre sans authentification -> 401
+  POST http://127.0.0.1:8000/api/livres [401 Unauthorized, 686B, 4ms]
+  ✓  401
+
+→ A08 Création livre par un adhérent -> 403
+  POST http://127.0.0.1:8000/api/livres [403 Forbidden, 661B, 9ms]
+  ✓  403
+
+→ A09 Création livre (bibliothécaire) -> 201
+  POST http://127.0.0.1:8000/api/livres [201 Created, 833B, 18ms]
+  ✓  201 Created
+  ✓  ISBN enregistré
+
+→ A10 ISBN en double -> 409 RM6
+  POST http://127.0.0.1:8000/api/livres [409 Conflict, 683B, 5ms]
+  ✓  409 Conflict
+  ✓  règle RM6
+
+→ A11 ISBN invalide -> 409 RM6
+  POST http://127.0.0.1:8000/api/livres [409 Conflict, 701B, 4ms]
+  ✓  409 RM6
+
+→ A12 Ajout d'un exemplaire
+  POST http://127.0.0.1:8000/api/exemplaires [201 Created, 705B, 9ms]
+  ✓  201
+  ✓  statut DISPONIBLE
+
+→ A13 Demande de prêt (adhérent)
+  POST http://127.0.0.1:8000/api/prets [201 Created, 807B, 14ms]
+  ✓  201
+  ✓  statut DEMANDE
+
+→ A14 Validation du prêt (bibliothécaire)
+  POST http://127.0.0.1:8000/api/prets/301/valider [200 OK, 819B, 11ms]
+  ✓  200
+  ✓  EN_COURS, échéance +14 j
+
+→ A15 Retour du prêt
+  POST http://127.0.0.1:8000/api/prets/301/retour [200 OK, 824B, 8ms]
+  ✓  RENDU
+
+→ A16 Second retour -> 409 RM8
+  POST http://127.0.0.1:8000/api/prets/301/retour [409 Conflict, 684B, 4ms]
+  ✓  409 RM8
+
+→ A17 Tableau de bord (contrat)
+  GET http://127.0.0.1:8000/api/tableau-de-bord [200 OK, 1.19kB, 34ms]
+  ✓  200
+  ✓  indicateurs présents
+  ✓  taux entre 0 et 100
+
+→ A18 Tableau de bord interdit à l'adhérent -> 403
+  GET http://127.0.0.1:8000/api/tableau-de-bord [403 Forbidden, 661B, 4ms]
+  ✓  403
+
+→ A19 Suppression d'un livre avec historique de prêts -> 409 (DR4)
+  DELETE http://127.0.0.1:8000/api/livres/10001 [409 Conflict, 774B, 8ms]
+  ✓  409 Conflict (et non 500)
+  ✓  règle INTEGRITE
+
+→ A20 Le livre et son historique sont conservés
+  GET http://127.0.0.1:8000/api/livres/10001 [200 OK, 828B, 6ms]
+  ✓  200
+
+→ A21 Création d'un livre sans prêt
+  POST http://127.0.0.1:8000/api/livres [201 Created, 780B, 9ms]
+  ✓  201
+
+→ A22 Suppression d'un livre sans historique -> 204
+  DELETE http://127.0.0.1:8000/api/livres/10002 [204 No Content, 569B, 8ms]
+  ✓  204 No Content
+
+→ A23 Livre supprimé -> 404
+  GET http://127.0.0.1:8000/api/livres/10002 [404 Not Found, 656B, 4ms]
+  ✓  404
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                23 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                23 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                38 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1319ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.18kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 43ms [min: 3ms, max: 268ms, s.d.: 85ms] │
+└────────────────────────────────────────────────────────────────┘
+
+(node:53952) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

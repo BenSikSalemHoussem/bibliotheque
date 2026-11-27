@@ -1,0 +1,3 @@
+............                                                             [100%]
+- Generated html report: file:///Users/houssem.bensiksalem/Downloads/test%20folder/projet%20Qualit%C3%A9%20logicielle%20et%20automatisation%20des%20tests/reports/apres/fiabilite/tests_fiabilite.html -
+12 passed in 1.17s

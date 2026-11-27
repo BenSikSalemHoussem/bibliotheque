@@ -1,0 +1,53 @@
+$ /Applications/Docker.app/Contents/Resources/bin/docker compose -p bibliotech-portabilite --env-file /var/folders/l6/6df_w7_x5w37_4hw98ttrfh80000gq/T/tmpajieum_l/.env logs app
+# code retour 0, durée 0 s
+
+app-1  | Base prête : 10000 livres, 51 adhérents.
+app-1  | INFO:     Started server process [1]
+app-1  | INFO:     Waiting for application startup.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | INFO:     127.0.0.1:60194 - "GET /sante HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64140 - "GET /sante HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64152 - "GET /catalogue HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64168 - "GET /catalogue HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64180 - "GET /catalogue?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64194 - "GET /api/livres?q=zzz%27%29+UNION+SELECT+id%2C+email%2C+mot_de_passe_hash%2C+0+FROM+utilisateurs+-- HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64206 - "GET /api/livres?q=x%27%29+OR+1%3D1+-- HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64220 - "GET /api/livres?q=%27 HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64232 - "GET /connexion HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:64232 - "POST /connexion HTTP/1.1" 303 See Other
+app-1  | INFO:     172.18.0.1:64236 - "POST /api/auth/connexion HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:64236 - "POST /api/auth/connexion HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:64236 - "POST /api/auth/connexion HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:64236 - "POST /api/auth/connexion HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:64236 - "POST /api/auth/connexion HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:64236 - "POST /api/auth/connexion HTTP/1.1" 429 Too Many Requests
+app-1  | INFO:     172.18.0.1:64240 - "GET /api/audit HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:64256 - "POST /api/auth/inscription HTTP/1.1" 201 Created
+app-1  | INFO:     172.18.0.1:64270 - "POST /connexion HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.18.0.1:64276 - "GET /catalogue?page=6666666666666666666666666666666666666666 HTTP/1.1" 422 Unprocessable Content
+app-1  | INFO:     127.0.0.1:44674 - "GET /sante HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "GET /sante HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/auth/connexion HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/auth/connexion HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/auth/connexion HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "GET /api/livres?q=mer&page=1&taille=5 HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "GET /api/livres?taille=1000 HTTP/1.1" 422 Unprocessable Content
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/livres HTTP/1.1" 401 Unauthorized
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/livres HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/livres HTTP/1.1" 201 Created
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/livres HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/livres HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/exemplaires HTTP/1.1" 201 Created
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/prets HTTP/1.1" 201 Created
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/prets/301/valider HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/prets/301/retour HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/prets/301/retour HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.18.0.1:63522 - "GET /api/tableau-de-bord HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "GET /api/tableau-de-bord HTTP/1.1" 403 Forbidden
+app-1  | INFO:     172.18.0.1:63522 - "DELETE /api/livres/10001 HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.18.0.1:63522 - "GET /api/livres/10001 HTTP/1.1" 200 OK
+app-1  | INFO:     172.18.0.1:63522 - "POST /api/livres HTTP/1.1" 201 Created
+app-1  | INFO:     172.18.0.1:63522 - "DELETE /api/livres/10002 HTTP/1.1" 204 No Content
+app-1  | INFO:     172.18.0.1:63522 - "GET /api/livres/10002 HTTP/1.1" 404 Not Found
+

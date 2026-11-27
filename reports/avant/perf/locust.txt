@@ -1,0 +1,34 @@
+
+[2026-11-24 15:56:20,036] MN-1111-MAC/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-24 15:56:20,040] MN-1111-MAC/INFO/locust.main: Run time limit set to 60 seconds
+[2026-11-24 15:56:20,041] MN-1111-MAC/INFO/locust.runners: Ramping to 20 users at a rate of 5.00 per second
+[2026-11-24 15:56:23,047] MN-1111-MAC/INFO/locust.runners: All users spawned: {"Adherent": 18, "Bibliothecaire": 2} (20 total users)
+[2026-11-24 15:57:18,159] MN-1111-MAC/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:57:18,264] MN-1111-MAC/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/livres/{id}                                                             144     0(0.00%) |      7       3      57      6 |    2.48        0.00
+GET      GET /api/livres?categorie_id=                                                     86     0(0.00%) |     81      54     313     69 |    1.48        0.00
+GET      GET /api/livres?q=                                                               395     0(0.00%) |    105      62     687     83 |    6.80        0.00
+GET      GET /api/prets                                                                    85     0(0.00%) |      7       3      65      5 |    1.46        0.00
+GET      GET /api/prets?statut=                                                            26     0(0.00%) |      6       3      19      5 |    0.45        0.00
+GET      GET /api/tableau-de-bord                                                          48     0(0.00%) |     15       8     104     12 |    0.83        0.00
+GET      GET /catalogue?q=                                                                227     0(0.00%) |    113      66     703     84 |    3.91        0.00
+POST     POST /api/auth/connexion                                                          20     0(0.00%) |     43      10     178     21 |    0.34        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1031     0(0.00%) |     75       3     703     76 |   17.75        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/livres/{id}                                                                    6      7      7      9     12     13     38     48     57     57     57    144
+GET      GET /api/livres?categorie_id=                                                          69     77     86     88    120    140    290    310    310    310    310     86
+GET      GET /api/livres?q=                                                                     83     93    110    120    150    230    280    330    690    690    690    395
+GET      GET /api/prets                                                                          5      6      7     10     13     23     29     66     66     66     66     85
+GET      GET /api/prets?statut=                                                                  5      5      7      7      9     10     20     20     20     20     20     26
+GET      GET /api/tableau-de-bord                                                               12     13     15     17     25     28    100    100    100    100    100     48
+GET      GET /catalogue?q=                                                                      84     98    110    120    170    240    360    680    700    700    700    227
+POST     POST /api/auth/connexion                                                               21     33     78     79    130    180    180    180    180    180    180     20
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             76     83     90    100    140    180    270    320    690    700    700   1031
+

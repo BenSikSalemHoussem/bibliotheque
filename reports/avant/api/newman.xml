@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="BiblioTech - tests de contrat API" tests="20" time="0.209">
+  <testsuite name="A01 Santé du service" id="8a047909-e70b-4168-9c35-d9a77773624d" timestamp="2026-11-24T14:53:25.263Z" tests="3" failures="0" errors="0" time="0.024">
+    <testcase name="200 OK" time="0.024" classname="A01SanteDuService"/>
+    <testcase name="statut ok" time="0.024" classname="A01SanteDuService"/>
+    <testcase name="temps &lt; 500 ms" time="0.024" classname="A01SanteDuService"/>
+  </testsuite>
+  <testsuite name="A02 Connexion bibliothécaire" id="15f350aa-82a0-4870-830a-24c901eb2296" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="200 OK" time="0.019" classname="A02ConnexionBibliothecaire"/>
+    <testcase name="jeton bearer + rôle" time="0.019" classname="A02ConnexionBibliothecaire"/>
+  </testsuite>
+  <testsuite name="A03 Connexion avec mauvais mot de passe" id="3da3d48c-1d6d-4b8e-b053-2b607ff510e5" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="401 Unauthorized" time="0.004" classname="A03ConnexionAvecMauvaisMotDePasse"/>
+    <testcase name="pas de jeton" time="0.004" classname="A03ConnexionAvecMauvaisMotDePasse"/>
+  </testsuite>
+  <testsuite name="A04 Connexion adhérent" id="5a878cbb-04b9-4f53-9025-1d9fc8bc7711" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="200 OK" time="0.006" classname="A04ConnexionAdherent"/>
+  </testsuite>
+  <testsuite name="A05 Recherche paginée (contrat)" id="30d56f8b-267b-4fba-b0cd-9f9bf4454e24" timestamp="2026-11-24T14:53:25.263Z" tests="4" failures="0" errors="0" time="0.034">
+    <testcase name="200 OK" time="0.034" classname="A05RecherchePagineeContrat"/>
+    <testcase name="structure de page" time="0.034" classname="A05RecherchePagineeContrat"/>
+    <testcase name="structure livre" time="0.034" classname="A05RecherchePagineeContrat"/>
+    <testcase name="Content-Type JSON" time="0.034" classname="A05RecherchePagineeContrat"/>
+  </testsuite>
+  <testsuite name="A06 Paramètre invalide -> 422" id="d8e68dc5-9168-44b7-9e0b-d14111e4f0e8" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="422" time="0.002" classname="A06ParametreInvalide422"/>
+  </testsuite>
+  <testsuite name="A07 Création livre sans authentification -> 401" id="d8b1400e-9648-47a6-b82d-65c351b1b240" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="401" time="0.003" classname="A07CreationLivreSansAuthentification401"/>
+  </testsuite>
+  <testsuite name="A08 Création livre par un adhérent -> 403" id="acbea63e-dee9-464c-935f-90e9ed05a691" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="403" time="0.004" classname="A08CreationLivreParUnAdherent403"/>
+  </testsuite>
+  <testsuite name="A09 Création livre (bibliothécaire) -> 201" id="d4974810-0290-4c88-903b-49d6e878eb0f" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="201 Created" time="0.014" classname="A09CreationLivreBibliothecaire201"/>
+    <testcase name="ISBN enregistré" time="0.014" classname="A09CreationLivreBibliothecaire201"/>
+  </testsuite>
+  <testsuite name="A10 ISBN en double -> 409 RM6" id="ab392334-beb6-41db-a9f4-5e03cfef7d18" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="409 Conflict" time="0.004" classname="A10IsbnEnDouble409Rm6"/>
+    <testcase name="règle RM6" time="0.004" classname="A10IsbnEnDouble409Rm6"/>
+  </testsuite>
+  <testsuite name="A11 ISBN invalide -> 409 RM6" id="fad8d3df-d408-430a-97f6-bff1fdc97f46" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="409 RM6" time="0.004" classname="A11IsbnInvalide409Rm6"/>
+  </testsuite>
+  <testsuite name="A12 Ajout d'un exemplaire" id="af5e6225-8e6e-4cb6-9b8f-8da77ea852d4" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="201" time="0.009" classname="A12AjoutDunExemplaire"/>
+    <testcase name="statut DISPONIBLE" time="0.009" classname="A12AjoutDunExemplaire"/>
+  </testsuite>
+  <testsuite name="A13 Demande de prêt (adhérent)" id="a307ef5f-5287-4d61-a51a-bf7110518950" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="201" time="0.013" classname="A13DemandeDePretAdherent"/>
+    <testcase name="statut DEMANDE" time="0.013" classname="A13DemandeDePretAdherent"/>
+  </testsuite>
+  <testsuite name="A14 Validation du prêt (bibliothécaire)" id="b9fe6e6d-e25f-4b66-acb2-c2bb0bd4b7cc" timestamp="2026-11-24T14:53:25.263Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="200" time="0.010" classname="A14ValidationDuPretBibliothecaire"/>
+    <testcase name="EN_COURS, échéance +14 j" time="0.010" classname="A14ValidationDuPretBibliothecaire"/>
+  </testsuite>
+  <testsuite name="A15 Retour du prêt" id="1a2e5732-8191-4070-a5e8-454b90b6a45e" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="RENDU" time="0.009" classname="A15RetourDuPret"/>
+  </testsuite>
+  <testsuite name="A16 Second retour -> 409 RM8" id="4131b33d-114a-4889-9d5b-87df4e33181d" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="409 RM8" time="0.004" classname="A16SecondRetour409Rm8"/>
+  </testsuite>
+  <testsuite name="A17 Tableau de bord (contrat)" id="a391aa5a-a1d3-4d2a-a8d2-270b38ec51ea" timestamp="2026-11-24T14:53:25.263Z" tests="3" failures="0" errors="0" time="0.015">
+    <testcase name="200" time="0.015" classname="A17TableauDeBordContrat"/>
+    <testcase name="indicateurs présents" time="0.015" classname="A17TableauDeBordContrat"/>
+    <testcase name="taux entre 0 et 100" time="0.015" classname="A17TableauDeBordContrat"/>
+  </testsuite>
+  <testsuite name="A18 Tableau de bord interdit à l'adhérent -> 403" id="c01cf046-f5ab-4a5f-be9d-1141fced21d8" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="403" time="0.004" classname="A18TableauDeBordInterditALadherent403"/>
+  </testsuite>
+  <testsuite name="A19 Suppression du livre de test" id="2a5219cc-7257-40d8-9c9a-50bdb896a5a8" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="1" errors="0" time="0.022">
+    <testcase name="204 No Content" time="0.022" classname="A19SuppressionDuLivreDeTest">
+      <failure type="AssertionFailure" message="expected response to have status code 204 but got 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e9621aab-0659-4c59-87af-b2a7af8e927f.]]>
+        <![CDATA[Collection name: BiblioTech - tests de contrat API.]]>
+        <![CDATA[Request name: A19 Suppression du livre de test.]]>
+        <![CDATA[Test description: 204 No Content.]]>
+        <![CDATA[Error message: expected response to have status code 204 but got 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 204 but got 500
+   at Object.eval sandbox-script.js:1:19).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="A20 Livre supprimé -> 404" id="81663fca-ca64-482d-bd1f-29138eefd08a" timestamp="2026-11-24T14:53:25.263Z" tests="1" failures="1" errors="0" time="0.005">
+    <testcase name="404" time="0.005" classname="A20LivreSupprime404">
+      <failure type="AssertionFailure" message="expected response to have status code 404 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: e9621aab-0659-4c59-87af-b2a7af8e927f.]]>
+        <![CDATA[Collection name: BiblioTech - tests de contrat API.]]>
+        <![CDATA[Request name: A20 Livre supprimé -> 404.]]>
+        <![CDATA[Test description: 404.]]>
+        <![CDATA[Error message: expected response to have status code 404 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 404 but got 200
+   at Object.eval sandbox-script.js:1:20).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

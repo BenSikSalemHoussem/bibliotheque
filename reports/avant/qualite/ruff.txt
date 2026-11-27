@@ -1,0 +1,37 @@
+app/config.py:9:14: S105 Possible hardcoded password assigned to: "SECRET_KEY"
+app/config.py:10:26: S105 Possible hardcoded password assigned to: "ADMIN_DEFAULT_PASSWORD"
+app/integrations/openlibrary.py:12:19: S113 Probable use of `requests` call without timeout
+app/integrations/openlibrary.py:12:78: S501 Probable use of `requests` call with `verify=False` disabling SSL certificate checks
+app/integrations/openlibrary.py:23:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+app/models.py:28:7: UP042 Class Role inherits from both `str` and `enum.Enum`
+app/models.py:34:7: UP042 Class StatutExemplaire inherits from both `str` and `enum.Enum`
+app/models.py:40:7: UP042 Class StatutPret inherits from both `str` and `enum.Enum`
+app/models.py:48:7: UP042 Class StatutReservation inherits from both `str` and `enum.Enum`
+app/schemas.py:29:23: S105 Possible hardcoded password assigned to: "token_type"
+app/securite.py:22:12: S324 Probable use of insecure hash functions in `hashlib`: `md5`
+app/services/catalogue.py:40:17: S608 Possible SQL injection vector through string-based query construction
+app/services/catalogue.py:41:29: S608 Possible SQL injection vector through string-based query construction
+app/services/tableau_de_bord.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+scripts/campagne.py:43:16: S603 `subprocess` call: check for execution of untrusted input
+scripts/campagne.py:47:111: E501 Line too long (114 > 110)
+scripts/campagne.py:54:14: S314 Using `xml` to parse untrusted data is known to be vulnerable to XML attacks; use `defusedxml` equivalents
+scripts/campagne.py:91:24: S603 `subprocess` call: check for execution of untrusted input
+scripts/campagne.py:116:111: E501 Line too long (117 > 110)
+scripts/campagne.py:149:111: E501 Line too long (111 > 110)
+scripts/campagne.py:152:111: E501 Line too long (117 > 110)
+scripts/campagne.py:171:111: E501 Line too long (119 > 110)
+scripts/campagne.py:176:111: E501 Line too long (125 > 110)
+scripts/campagne.py:193:8: S603 `subprocess` call: check for execution of untrusted input
+scripts/campagne.py:198:27: S103 `os.chmod` setting a permissive mask `0o777` on file or directory
+scripts/campagne.py:199:111: E501 Line too long (111 > 110)
+scripts/campagne.py:200:111: E501 Line too long (114 > 110)
+scripts/campagne.py:238:111: E501 Line too long (112 > 110)
+scripts/campagne.py:243:9: E741 Ambiguous variable name: `l`
+scripts/campagne.py:252:22: E741 Ambiguous variable name: `l`
+scripts/campagne.py:266:34: S607 Starting a process with a partial executable path
+scripts/campagne.py:268:31: S607 Starting a process with a partial executable path
+scripts/verifications_dast.py:37:111: E501 Line too long (117 > 110)
+scripts/verifications_dast.py:69:111: E501 Line too long (122 > 110)
+scripts/verifications_dast.py:89:111: E501 Line too long (113 > 110)
+Found 35 errors.
+[*] 1 fixable with `--fix` (4 unsafe fixes available with `--fix --unsafe-fixes`).

@@ -1,0 +1,40 @@
+........................................................................ [ 54%]
+.............................................................            [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.1-final-0 _______________
+
+Name                              Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------
+app/__init__.py                       0      0      0      0   100%
+app/__main__.py                       6      6      2      0     0%   3-17
+app/api/__init__.py                   0      0      0      0   100%
+app/api/admin.py                     38      1      4      1    95%   70
+app/api/auth.py                      22      0      0      0   100%
+app/api/catalogue.py                 81      6      8      2    87%   80-85, 127->129, 156->158
+app/api/prets.py                     51      1      0      0    98%   114
+app/audit.py                          6      0      0      0   100%
+app/config.py                        13      0      0      0   100%
+app/database.py                      24      0      2      1    96%   17->19
+app/integrations/__init__.py          0      0      0      0   100%
+app/integrations/openlibrary.py      12      9      2      0    21%   10-26
+app/main.py                          42      1      0      0    98%   49
+app/models.py                       110      0      0      0   100%
+app/schemas.py                      115      0      0      0   100%
+app/securite.py                      51      3     10      1    93%   65-66, 69
+app/services/__init__.py              0      0      0      0   100%
+app/services/catalogue.py           153      7     42      7    93%   104, 110, 139, 141, 193, 223, 266
+app/services/erreurs.py               5      0      0      0   100%
+app/services/prets.py               135      9     44      9    90%   49, 61, 86, 88, 140, 164, 195, 222, 224
+app/services/regles.py               50      0     22      0   100%
+app/services/reservations.py         55      2     16      3    93%   54->56, 64, 84
+app/services/tableau_de_bord.py      24      1      8      1    94%   32
+app/services/utilisateurs.py         71      3     16      3    93%   70, 77, 111
+app/web/__init__.py                   0      0      0      0   100%
+app/web/routes.py                   164     24     36      7    82%   43-44, 87, 165, 172, 184, 212-216, 221-225, 251, 259, 267, 273-276, 322
+-----------------------------------------------------------------------------
+TOTAL                              1228     73    212     35    92%
+Coverage HTML written to dir /Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/reports/avant/tests/couverture
+Coverage XML written to file /Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/reports/avant/tests/couverture.xml
+Coverage JSON written to file /Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/reports/avant/tests/couverture.json
+- Generated html report: file:///Users/houssem.bensiksalem/Downloads/test%20folder/projet%20Qualit%C3%A9%20logicielle%20et%20automatisation%20des%20tests/reports/avant/tests/unitaires_integration.html -
+133 passed in 7.79s

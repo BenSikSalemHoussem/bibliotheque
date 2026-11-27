@@ -1,0 +1,15 @@
+D01 NON conforme  manquants : content-security-policy, x-frame-options, x-content-type-options
+D02 NON conforme  Server: uvicorn
+D03 NON conforme  script renvoyé tel quel (exécutable)
+D04 NON conforme  comptes exposés, ex. admin@bibliotech.tn / hash 0192023a7bbd73250516f069df18b500
+D05 NON conforme  HTTP 200, total = 10000
+D06 NON conforme  HTTP 500, trace Python/SQL affichée
+D07 NON conforme  options du cookie : Path=/, SameSite=lax
+D08 NON conforme  6e tentative (bon mot de passe) : HTTP 200
+D09 NON conforme  jeton forgé (secret « secret123 ») : HTTP 200
+D10 NON conforme  HTTP 201, rôle obtenu : ADMIN
+D11 NON conforme  formulaire POST sans jeton anti-CSRF : HTTP 303 (connexion acceptée)
+D12 NON conforme  page=666…6 (40 chiffres) : HTTP 500
+
+/Users/houssem.bensiksalem/Downloads/test folder/projet Qualité logicielle et automatisation des tests/scripts/verifications_dast.py:86: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  {"sub": "1", "role": "ADMIN", "exp": datetime.utcnow() + timedelta(hours=1)},

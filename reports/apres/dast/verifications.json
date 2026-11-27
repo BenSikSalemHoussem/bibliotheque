@@ -1,0 +1,86 @@
+[
+  {
+    "id": "D01",
+    "test": "En-têtes de sécurité CSP, X-Frame-Options, X-Content-Type-Options",
+    "attendu": "Les 3 en-têtes présents",
+    "observe": "les 3 en-têtes présents",
+    "conforme": true
+  },
+  {
+    "id": "D02",
+    "test": "Ligne Server de la réponse",
+    "attendu": "Pas de nom/version du serveur",
+    "observe": "en-tête Server absent",
+    "conforme": true
+  },
+  {
+    "id": "D03",
+    "test": "/catalogue?q=<script>alert(1)</script>",
+    "attendu": "Texte affiché tel quel, non exécuté",
+    "observe": "texte échappé (&lt;script&gt;)",
+    "conforme": true
+  },
+  {
+    "id": "D04",
+    "test": "Recherche : ') UNION SELECT ... FROM utilisateurs --",
+    "attendu": "Aucune donnée de compte",
+    "observe": "HTTP 200, aucune donnée de compte",
+    "conforme": true
+  },
+  {
+    "id": "D05",
+    "test": "Recherche : x') OR 1=1 --",
+    "attendu": "0 résultat (pas tout le catalogue)",
+    "observe": "HTTP 200, total = 0",
+    "conforme": true
+  },
+  {
+    "id": "D06",
+    "test": "Recherche avec une apostrophe ' seule",
+    "attendu": "Aucune trace technique",
+    "observe": "HTTP 200, aucune trace",
+    "conforme": true
+  },
+  {
+    "id": "D07",
+    "test": "Cookie de session après connexion web",
+    "attendu": "HttpOnly et SameSite",
+    "observe": "options du cookie : HttpOnly, Max-Age=3600, Path=/, SameSite=lax",
+    "conforme": true
+  },
+  {
+    "id": "D08",
+    "test": "5 mots de passe faux puis le bon",
+    "attendu": "Compte bloqué temporairement",
+    "observe": "6e tentative (bon mot de passe) : HTTP 429",
+    "conforme": true
+  },
+  {
+    "id": "D09",
+    "test": "Jeton JWT forgé avec un secret faible",
+    "attendu": "HTTP 401",
+    "observe": "jeton forgé (secret « secret123 ») : HTTP 401",
+    "conforme": true
+  },
+  {
+    "id": "D10",
+    "test": "Inscription publique avec \"role\": \"ADMIN\"",
+    "attendu": "Rôle ADHERENT imposé",
+    "observe": "HTTP 201, rôle obtenu : ADHERENT",
+    "conforme": true
+  },
+  {
+    "id": "D11",
+    "test": "Formulaire de connexion soumis sans jeton anti-CSRF (alerte ZAP)",
+    "attendu": "Requête refusée",
+    "observe": "formulaire POST sans jeton anti-CSRF : HTTP 403",
+    "conforme": true
+  },
+  {
+    "id": "D12",
+    "test": "Numéro de page démesuré (alerte ZAP Integer Overflow)",
+    "attendu": "Erreur 4xx, jamais 500",
+    "observe": "page=666…6 (40 chiffres) : HTTP 422",
+    "conforme": true
+  }
+]
